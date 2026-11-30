@@ -846,6 +846,10 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 诊断标准板块 */
+.module-diagnosis{border-left:4px solid #E11D48}
+.module-diagnosis .module-index{background:#E11D48;color:#fff}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -1136,7 +1140,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="quick-tags"><span>核心：入睡/维持困难 + 日间损害</span><span>慢性：≥3 个月且每周数次</span><span>首选：CBTI</span><span>药物：NBZDs 优先</span></div>
       </div>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-insomnia">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.249）</strong>根据ICD-11，慢性失眠障碍诊断需满足睡眠障碍和相关的日间症状每周至少发生数次，持续至少3 个月。当没有日间症状时，仅报告睡眠相关症状的个体不能被诊断为失眠障碍。如果失眠是由另一种睡眠-觉醒障碍、精神障碍、身体状况或物质或药物引起，只有在失眠是临床关注的独立焦点时才考虑诊断为慢性失眠障碍。短期失眠障碍与慢性失眠障碍不同的是，前者诊断病程少于3 个月，且没有频率要求。</div></div><div class="table-wrap"><table><thead><tr><th>类型</th><th>诊断要点（教材原文阈值）</th></tr></thead><tbody><tr><td>慢性失眠障碍（CID）</td><td>睡眠障碍和相关的日间症状每周至少发生数次，持续至少3 个月</td></tr><tr><td>短期失眠障碍（STID）</td><td>病程少于3 个月，且没有频率要求</td></tr><tr><td>共同前提</td><td>必须有日间症状；仅有睡眠相关症状报告者不能诊断</td></tr><tr><td>共病/继发情形</td><td>由其他睡眠-觉醒障碍、精神障碍、身体状况或物质/药物引起时，仅当失眠是临床关注的独立焦点时才诊断慢性失眠障碍</td></tr></tbody></table></div><div class="callout"><div class="callout-icon">📌</div><div class="callout-body"><strong>临床表现中的量化参照（教材原文，p.248–249）</strong>入睡困难：儿童和青少年入睡时间大于20 分钟有临床意义；中老年人入睡时间大于30 分钟有临床意义。早醒：实际觉醒时间比预期的觉醒时间至少提早30 分钟并引起总睡眠时间减少。日间症状：日间疲劳、日间思睡、焦虑不安、注意力不集中或记忆力下降，社交、职业或学习能力损害等。</div></div>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像</h3><span class="module-en">Definition · Epidemiology · Core features</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📖</div>
@@ -1512,7 +1521,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       </table></div>
       <p class="table-note">教材未提供上述四种"仅列名"疾病的临床表现、诊断标准与治疗，本指南不作补充。</p>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-hypersomnolence">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.252）</strong>发作性睡病与特发性睡眠增多的诊断要点：</div></div><div class="table-wrap"><table><thead><tr><th>疾病分型</th><th>诊断要点（教材原文）</th></tr></thead><tbody><tr><td>Ⅰ型发作性睡病</td><td>存在日间过度嗜睡并且这种每天难以抑制的嗜睡至少持续3 个月；MSLT 显示平均睡眠潜伏期≤8 分钟，出现2 次或2 次以上的SOREMP（前1 晚PSG 中的SOREMP 可替代MSLT 中的1 次SOREMP）；或免疫测定脑脊液Hcrt-1 浓度≤110pg/ml（或小于以同一标准检验正常者平均值的1/3）</td></tr><tr><td>Ⅱ型发作性睡病</td><td>存在嗜睡且持续至少3 个月；MSLT 存在上述特征；不存在猝倒；未检测脑脊液Hcrt-1 或测定的脑脊液Hcrt-1 水平＞110pg/ml 或超过正常平均值的1/3；且嗜睡不能由其他原因解释</td></tr><tr><td>特发性睡眠增多</td><td>每天出现难以抑制的嗜睡，并至少持续3 个月，但无猝倒；MSLT 显示SOREMP 少于2 次或在整夜PSG 检查中无SOREMP；且存在MSLT 显示平均睡眠潜伏期≤8 分钟或24 小时PSG（或体动记录仪）显示24 小时内睡眠时间＞11 小时；嗜睡不能由其他原因更好地解释（属排除性诊断）</td></tr></tbody></table></div><p class="table-note">MSLT 判读（教材原文，p.252）：发作性睡病患者平均睡眠潜伏期≤8 分钟且SOREMP≥2 次；特发性睡眠增多患者平均睡眠潜伏期≤8 分钟，或24 小时PSG 总睡眠时间≥660 分钟，SOREMP＜2 次或整夜PSG 中无SOREMP。</p>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像</h3><span class="module-en">Two portraits</span></div>
         <div class="tabs">
           <div class="tab-nav">
@@ -1845,7 +1859,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </tbody>
       </table></div>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-sleep-breathing">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.254）</strong>OSA 的诊断主要依据病史、体征和PSG 结果。OSA 主要诊断指标是呼吸暂停低通气指数（AHI），即每小时睡眠时间内呼吸暂停次数与低通气次数之和。</div></div><div class="table-wrap"><table><thead><tr><th>疾病</th><th>诊断标准（教材原文）</th></tr></thead><tbody><tr><td>成人OSA</td><td>当患者存在上述任一症状或合并症时，AHI≥5 次 / 小时并以阻塞性事件为主，即可诊断OSA；当上述症状不明显但睡眠呼吸监测结果显示AHI≥15 次 / 小时且主要为阻塞性事件时，也可诊断OSA</td></tr><tr><td>OSA 严重程度（AHI 分级）</td><td>5≤AHI＜15 次 / 分，轻度；15≤AHI＜30 次 / 分，中度；AHI≥30 次 / 分，重度</td></tr><tr><td>儿童OSA</td><td>多导睡眠图发现阻塞性AHI≥1 次 / 小时，可诊断为儿童OSA（p.255）</td></tr><tr><td>中枢性睡眠呼吸暂停（CSA）</td><td>当中枢性AHI≥5 次 / 小时，且中枢性呼吸暂停和 / 或低通气事件占所有呼吸暂停 / 低通气事件的50% 以上时即可诊断为CSA（p.256）</td></tr><tr><td>肥胖低通气综合征（OHS）</td><td>当患者BMI＞30kg/m²，动脉血、呼气末或经皮PCO2＞45mmHg，并且不是由肺部、胸廓、神经肌肉等疾病所致时，可诊断为OHS（p.256）</td></tr></tbody></table></div><p class="table-note">睡眠相关肺泡低通气（p.256）：睡眠期间PaCO2（或替代监测方法）较清醒静息仰卧位增高≥10mmHg，并且数值＞50mmHg，持续≥10min 时可考虑。PSG 是OSA 诊断的"金标准"（p.254）。</p>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像 · OSA</h3><span class="module-en">Obstructive sleep apnea</span></div>
         <div class="card-grid">
           <div class="card card-cause">
@@ -2161,7 +2180,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="quick-tags"><span>核心：内源节律与外部时间错位</span><span>最常见：时相延迟（83%）</span><span>关键工具：睡眠日记 ≥7 天</span><span>治疗：定时光照＋褪黑素＋行为</span></div>
       </div>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-circadian">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.258）</strong>ICSD-3 中关于昼夜节律睡眠障碍的诊断要点为：</div></div><ol><li>睡眠-觉醒昼夜节律失调或反复发作，个体的睡眠-觉醒形式与特定社会中的正常情况以及同一文化环境中大多数人所认可的睡眠-觉醒节律不一致；</li><li>昼夜节律失调导致失眠或者嗜睡等症状；</li><li>睡眠的不满意导致有临床意义的痛苦，或影响社会或职业功能。</li></ol><div class="table-wrap"><table><thead><tr><th>类型</th><th>教材描述的关键特征</th></tr></thead><tbody><tr><td>睡眠-觉醒时相延迟障碍</td><td>不能在期望的时间内入睡和觉醒，表现为晚上入睡和早晨觉醒时间呈现显著延迟（≥2 小时）；典型患者通常在2：00～6：00 入睡，无约束条件下觉醒时间多在10：00～13：00（p.257）</td></tr><tr><td>睡眠-觉醒时相前移障碍</td><td>入睡与早醒时间较其期望的作息时间提前≥2 小时；典型患者在18：00～20：00 入睡，2：00～5：00 觉醒（p.257）</td></tr><tr><td>非24 小时型睡眠-觉醒节律障碍</td><td>昼夜节律为非24 小时节律，可短于或长于24 小时，常见延长30 分钟至1 小时以上；超过50% 的盲人患有此类疾病（p.257）</td></tr></tbody></table></div><p class="table-note">教材以ICSD-3 的三条诊断要点给出总体标准，未再为各亚型列出编号条目；上表为教材对各亚型"主要特征"的原文表述。</p>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像</h3><span class="module-en">Definition · Seven types</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📖</div>
@@ -2401,7 +2425,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout-body"><strong>教材定义与边界</strong>睡眠相关运动障碍是指一系列干扰正常睡眠的简单、刻板的运动，通常出现在睡眠前、睡眠过程中或睡眠-觉醒转变过程中。根据 ICSD-3，包括不宁腿综合征、周期性肢体运动障碍、睡眠相关磨牙症和睡眠相关节律性运动障碍等 <strong>10 类</strong>；教材只介绍 RLS 与 PLMD。<br><br>与异态睡眠的区别：异态睡眠（如睡行症、RBD）的行为更复杂，虽无意识但<strong>常表现出目的性</strong>；睡眠相关运动障碍则是<strong>简单刻板运动</strong>。教材还强调：为明确诊断需进行神经生理学评估；当其严重干扰睡眠、影响正常学习/工作/生活时，需要药物干预。</div>
       </div>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-rls">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.259）</strong>根据ICSD-3，RLS 的诊断标准如下（必须同时满足A～C 项标准）。</div></div><ol><li><b>A. 有一种想活动腿的强烈欲望，常常伴有腿部不适或由腿部不适导致（也可能出现于上肢或其他身体部位）。</b>a. 症状在休息和不活动状态下出现或加重，如躺着或坐着。b. 可在活动后部分或完全缓解，如走路或伸展腿部。c. 症状可仅出现在傍晚或夜间，即使在白天出现，与白天相比夜间症状更明显。</li><li><b>B. 以上这些特征要除外由药物或行为习惯所致，</b>如腿部痉挛、不适的姿势、肌痛、静脉曲张、腿部水肿、关节炎或习惯性踮脚等。</li><li><b>C. 以上症状引起忧虑、苦恼、睡眠紊乱，以及导致身心、社交、职业、受教育、行为或其他重要领域的功能障碍。</b></li></ol><div class="table-wrap"><table><thead><tr><th>病程分类</th><th>教材原文阈值</th></tr></thead><tbody><tr><td>慢性持续性RLS</td><td>在未治疗情况下，过去1 年平均每周至少出现2 次</td></tr><tr><td>间歇性RLS</td><td>过去1 年平均每周发生少于2 次，且至少有5 次症状</td></tr></tbody></table></div><p class="table-note">PSG 不作为诊断RLS 的必需检查，但70%～80% 的成人RLS 患者整夜PSG 检查示周期性肢体运动指数（PLMI）≥5 次 / 小时（p.259）。</p>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像 · RLS</span><span class="module-en">Restless legs syndrome</span></div>
         <div class="card-grid">
           <div class="card card-cause">
@@ -2610,6 +2639,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
       <div class="subsection">
         <h3>周期性肢体运动障碍（PLMD）八栏</h3>
+        <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-plmd">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.260）</strong>诊断应依据病史、临床表现、多导睡眠监测（PSG）等辅助检查，并结合PLMD 的诊断标准进行。PSG 是PLMD 的关键性诊断检查。</div></div><ol><li>儿童每小时睡眠时间腿动达到5 次以上；</li><li>成人每小时腿动达到15 次以上；</li><li>并引起临床睡眠障碍或日间功能受损；</li><li>同时不能用其他疾病解释时，可考虑诊断PLMD。</li></ol><p class="table-note">教材指出（p.260）：大约80% 的RLS 患者有PLMS，因此PLMD 的诊断应排除继发于其他疾病的运动症状。</p>
+        </div>
+
         <div class="module module-cause">
           <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像 · PLMD</h3></div>
           <div class="card-grid">
@@ -2685,7 +2719,12 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout-body"><strong>教材原文（定义）</strong>"异态睡眠障碍（parasomnia disorder）是指发生在入睡时、睡眠期间或从睡眠中觉醒时发生的非自主性躯体行为或体验，包括睡眠相关的各种异常的复杂的躯体活动、行为、情绪、感知、梦境和自主神经系统活动，可导致自伤、伤及同寝者、睡眠中断等不良的健康效应和心理社会效应。"</div>
       </div>
 
-      <div class="module module-cause">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-parasomnia">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic criteria</span></div><div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（p.261）</strong>诊断应依据病史、临床表现，并结合相应的诊断要点进行。必要时可进行（视频）多导睡眠监测来协助诊断。诊断时应与睡眠期癫痫相鉴别。</div></div><div class="callout"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>教材未给出编号诊断条目</strong>本节教材对睡行症、睡惊症、快速眼动睡眠行为障碍（RBD）和梦魇只作临床特征描述，未列出编号诊断标准；以下为教材原文的临床特征，供识别与鉴别使用。</div></div><div class="table-wrap"><table><thead><tr><th>类型</th><th>睡眠期</th><th>教材描述的关键临床特征</th></tr></thead><tbody><tr><td>睡行症（梦游）</td><td>NREM</td><td>大多起始于睡眠前1/3 段的深睡期，表现为由不完全觉醒所致的持续性意识模糊，同时伴有一系列异常活动；发作期不易唤醒，次日醒来对睡行经过完全遗忘</td></tr><tr><td>睡惊症（夜惊）</td><td>NREM</td><td>通常在夜间睡眠后较短时间内发作，表现为睡眠时突然出现尖叫、哭喊，表情惊恐，伴自主神经兴奋表现；每次发作持续1～10 分钟；通常不伴梦境，次日醒来不能回忆</td></tr><tr><td>快速眼动睡眠行为障碍（RBD）</td><td>REM</td><td>发作时常伴鲜活、恐怖或暴力的梦境以及与梦境内容一致的异常行为（梦境演绎行为），发作后无记忆；男性多见，多为50 岁后发病</td></tr><tr><td>梦魇</td><td>REM</td><td>以反复发作的在REM 睡眠期觉醒伴强烈令人不安的梦境记忆及体验为基本特征，醒后能回忆起当时的梦境内容；通常在夜间睡眠的后半段发作</td></tr></tbody></table></div>
+        </div>
+
+        <div class="module module-cause">
         <div class="module-head"><span class="module-index">第一栏</span><h3>疾病画像</h3><span class="module-en">Classification · Four core types</span></div>
         <p>教材按睡眠期把异态睡眠分为三组，并明确"本节仅介绍睡行症、睡惊症、快速眼动睡眠行为障碍和梦魇"。其余类型只列名，本指南逐一列出并标注"教材未展开"。</p>
         <div class="table-wrap"><table class="comparison-table">

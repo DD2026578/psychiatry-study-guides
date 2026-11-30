@@ -846,6 +846,10 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 诊断标准板块 */
+.module-diagnosis{border-left:4px solid #E11D48}
+.module-diagnosis .module-index{background:#E11D48}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -1156,7 +1160,26 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout callout-danger"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>紧张症不是第 6 个症状维度</strong>它属于精神运动性症状与瓦解症状群；若紧张症出现于精神分裂症，应<strong>同时诊断</strong>“与其他精神障碍相关的紧张症”。</div></div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-schizophrenia">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.73–74）</strong>精神分裂症的诊断应结合病史、临床症状、病程特征及体格检查和实验室检查的结果来做出，典型病例诊断一般不难。</div></div>
+<p><b>一、症状特点</b>（患者在意识清晰的基础上持续较长时间出现下述症状就要想到精神分裂症的可能，出现的症状条目越多，诊断的信度和效度就越高）：</p>
+<ol>
+<li><b>持续的妄想：</b>如夸大妄想、关系妄想、被害妄想。</li>
+<li><b>持续的幻觉：</b>可以出现任何形式的幻觉，但最常见的是幻听。</li>
+<li><b>思维紊乱（思维形式障碍）：</b>如词不达意及思维松弛、言语不连贯、语词新作。严重时，患者的言语过于不连贯以至于无法被理解（词语杂拌）。</li>
+<li><b>被动体验、被影响或被控制体验：</b>如个体体验到其感觉、动机行为或思想不是由自己产生的，而是被他人强加的，或思维被抽走、被广播。</li>
+<li><b>阴性症状：</b>如情感平淡、思维贫乏或言语贫乏、意志缺乏、社交缺乏或兴趣缺失。</li>
+<li><b>明显的行为紊乱：</b>可以出现在任何有目的的活动中，如个体表现出怪异的或无目的的行为，或被不可预知、不恰当的情绪反应干扰的行为。</li>
+<li><b>精神运动性症状：</b>如紧张症性不安或激越、作态、蜡样屈曲、违拗、缄默或木僵。应注意，如果紧张症综合征出现于精神分裂症中，则应同时诊断与其他精神障碍相关的紧张症。</li>
+</ol>
+<div class="callout"><div class="callout-icon">📌</div><div class="callout-body"><strong>二、病程特点（ICD-11）</strong>首次发作者通常要求在一个月及以上时期的大部分时间内持续存在上述症状条目（1）到（7）中<b>至少 2 项</b>，且其中至少符合（1）到（4）中的 <b>1 项</b>。精神分裂症大多为持续性病程，仅少数患者在发作间歇期精神状态可基本恢复到病前水平；既往有类似发作者对诊断有帮助。</div></div>
+<p><b>三、其他特点：</b>家族中（特别是一级亲属）有较高的同类疾病阳性家族史；躯体和神经系统检查以及实验室检查一般无阳性发现。</p>
+<p><b>关键排除：</b>如患者存在符合抑郁或躁狂发作标准的心境症状，则不应诊断为精神分裂症；如精神分裂症症状与心境症状同时发生且达到均衡，即使精神分裂症症状已符合诊断标准，也应诊断为分裂情感障碍；如精神症状能用脑器质性疾病、躯体疾病或物质使用来更好地解释，也不应诊断为精神分裂症。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>来源说明</strong>教材本章<strong>未提供</strong>完整临床病例（无起病经过、诊疗过程、量表分或实验室数值），仅在“妄想”部分给出 3 个症状举例。</div></div>
         <div class="card-grid">
@@ -1275,7 +1298,22 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <p class="table-note">一句话：躁狂型“来得急、去得快”，抑郁型“拖得长、预后差”。</p>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-schizoaffective">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.79）</strong>根据 ICD-11 的定义，分裂情感障碍是一种在同一次疾病发作期内同时满足精神分裂症和心境障碍诊断要求的发作性疾病，精神分裂症症状和心境障碍症状可以同时出现或相隔几天出现。……症状必须持续至少一个月。</div></div>
+<p><b>ICD-11 关于 SAD 的诊断要点：</b></p>
+<ol>
+<li>在疾病的同一次发作中，精神病性症状和情感性症状同时出现或只差几天出现。</li>
+<li>该发作在符合精神分裂症全部诊断要求的同时存在情感症状，且情感症状需满足以下心境发作（中度或重度的抑郁发作、躁狂发作或混合发作）之一的诊断要求。要注意的是，<b>抑郁发作的症状必须包括情绪低落</b>，不能只依据兴趣减退或愉悦感降低。</li>
+<li>精神病性症状和情感性症状共同存在<b>至少一个月</b>。</li>
+<li>这些症状或行为不是其他躯体疾病（如脑肿瘤）所致，也不是物质或药物（如皮质类固醇）作用于中枢神经系统的效应（包括戒断反应）所致。</li>
+</ol>
+<p><b>分型：</b>DSM-5 将 SAD 分为双相型（有躁狂发作者）和抑郁型（只有抑郁发作者）；<b>ICD-11 则未对 SAD 进行具体分型</b>。</p>
+<p><b>关键排除：</b>既往诊断为 SAD 者，如仅有情感症状缓解而精神病性症状持续时间远超过两者同时存在的时间，则宜诊断为精神分裂症；如患者在疾病的不同发作中分别表现出精神分裂症及情感性症状，则不应诊断为 SAD。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材未提供相关内容</strong>教材仅有定义、诊断要点、临床表现与治疗原则，<strong>无具体临床案例</strong>，也无量表分、实验室数据或剂量。本栏不虚构；教学演练见文末病例实战（已标注非教材原文）。</div></div>
       </div>
@@ -1374,7 +1412,20 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout callout-info"><div class="callout-icon">💡</div><div class="callout-body"><strong>与精分的关键差异</strong>分裂型障碍的精神病性症状短暂、片段（≤1 个月），古怪模式已 ≥2 年；精神分裂症要求精神病性症状 ≥1 个月并伴显著功能损害。</div></div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-schizotypal">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.81）</strong>ICD-11 关于分裂型障碍的诊断要点如下。</div></div>
+<ol>
+<li>是一种言语、感知、信念及行为等方面持续异常的模式，这些异常表现的强度或持续时间不足以满足精神分裂症、分裂情感障碍或妄想性障碍的诊断要求。这种模式包括以下一些症状：①情感表达异常，个体表现冷漠和疏离；②古怪、离奇、不同寻常或独特的行为或外表；③人际关系差，倾向于社会退缩；④异常信念或离奇思维影响其行为并与亚文化规范不符，但尚未达到妄想的程度；⑤异常的、扭曲的知觉体验，如强烈的错觉、人格解体、现实解体、幻听或其他幻觉；⑥猜疑或偏执观念；⑦语言表达异常，反映出模糊的、赘述的、隐喻性的、过分加工修饰或刻板的思维，但无明显的前后矛盾；⑧强迫性的思维反刍，但个体不感到思维是外界强加的或是不想要的，常有躯体变形、性或攻击性内容。</li>
+<li>患者症状表现的强度和持续时间<b>从未符合</b>精神分裂症、分裂情感障碍、妄想性障碍的诊断要求。即，可能会出现短暂的妄想、幻觉、思维形式障碍，或被动、被影响或被控制的体验，但这些症状<b>持续的时间不超过 1 个月</b>。</li>
+<li>症状应是连续性的或发作性的，且<b>至少持续了 2 年</b>。</li>
+<li>这些症状引起个体痛苦，或导致个人、家庭、社交、学业、工作或其他重要领域的功能受损。</li>
+<li>上述症状不是其他躯体疾病（如脑肿瘤）的表现，也不是物质或药物（如皮质类固醇）作用于中枢神经系统的结果（包括戒断反应），且不能更好地被另一种精神、行为或神经发育障碍所解释。</li>
+</ol>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材未提供相关内容</strong>教材未提供分裂型障碍的具体案例，仅有定义、表现、诊断与治疗原则。本栏不虚构；教学演练见病例实战。</div></div>
       </div>
@@ -1465,7 +1516,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout callout-info"><div class="callout-icon">⏱️</div><div class="callout-body"><strong>超过 3 个月要改问</strong>若精神病性症状持续超过 3 个月，需考虑精神分裂症、分裂情感障碍、伴精神病性症状的心境障碍及妄想性障碍等。</div></div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-atpd">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.82–83）</strong>当急性起病的精神病性症状持续时间不超过 3 个月（DSM-5 要求不超过 1 个月），且精神症状不能用精神分裂症、心境障碍、分裂情感障碍、妄想性障碍及物质使用或躯体疾病等来更好地解释时，诊断急性短暂性精神病性障碍是合适的。</div></div>
+<p><b>教材以段落形式给出诊断条件，未列编号条目。</b>可提炼为四条：</p>
+<ol>
+<li><b>起病方式：</b>既往精神状况正常的个体在没有任何前驱期症状的情况下急性起病，在 2 周内达到疾病的顶峰状态，并通常伴有社会和职业功能的急剧恶化。</li>
+<li><b>症状多变：</b>症状的性质与强度通常在每天之间甚至 1 天之内有快速、明显的变化，包括妄想、幻觉、思维形式和结构障碍、困惑或意识模糊及情感与心境障碍，也可出现紧张症性精神运动性障碍。</li>
+<li><b>病程与结局：</b>病程不超过 3 个月（DSM-5 对病程的要求是 1 天到 1 个月），大多持续数天到 1 个月；缓解完全，个体能恢复到病前功能水平。</li>
+<li><b>排除：</b>不能用精神分裂症、心境障碍、分裂情感障碍、妄想性障碍及物质使用或躯体疾病等来更好地解释。</li>
+</ol>
+<p><b>DSM-5 三种亚型：</b>①有应激源；②没有应激源；③产后发作。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材未提供相关内容</strong>教材未提供具体案例，仅有定义、临床特征、诊断与治疗原则。本栏不虚构；教学演练见病例实战。</div></div>
       </div>
@@ -1576,7 +1641,19 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <div class="callout callout-example"><div class="callout-icon">📚</div><div class="callout-body"><strong>教材原文</strong>“妄想形式各异但比较固定，内容不显荒谬离奇，是现实生活中有可能发生的事情。”这是与精神分裂症妄想的核心分界。</div></div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-delusional">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.84）</strong>首先要与患者、患者家人和知情人沟通来澄清妄想是否存在。诊断要点：</div></div>
+<ol>
+<li>存在一个或多个妄想，妄想是最突出的或唯一的临床特征，<b>妄想持续存在至少 3 个月</b>（DSM-5 要求至少 1 个月）。</li>
+<li>除了受妄想本身或其结果的影响，患者的功能没有明显损害，没有明显的离奇或古怪行为。</li>
+<li>从不符合精神分裂症、心境障碍的诊断标准；妄想不是躯体疾病或某种物质的生理效应所致；也不能用另一种精神障碍来更好地解释。</li>
+</ol>
+<p><b>临床表现的共同特点（教材）：</b>妄想形式各异但比较固定，内容不显荒谬离奇；妄想发展符合逻辑，结构比较系统、严密；情感、态度和行为与妄想系统相一致，不涉及妄想内容时其他精神功能基本正常；典型病例缺乏清晰、持久的幻听和精神分裂症的其他特征性症状；病程演进较慢，一般不会出现人格衰退和智能缺损。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材未提供相关内容</strong>教材未提供具体案例，只有五种妄想类型描述与鉴别要点，无起病经过、诊疗过程或检查数值。本栏不虚构；病例实战中的钟情妄想情境为教学演练。</div></div>
       </div>

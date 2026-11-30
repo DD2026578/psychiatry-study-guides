@@ -846,6 +846,10 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 诊断标准板块 */
+.module-diagnosis{border-left:4px solid #E11D48}
+.module-diagnosis .module-index{background:#E11D48}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -1188,7 +1192,29 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">05</div><h2>概述：基本概念与共同机制<span class="en">第一节 · 概述（p.179–182）</span></h2></div>
   <p class="sec-lead">本节是全章的"语法书"：定义五个概念、列出六类物质、给出三因素模型与 ICD-11 三条核心症状。后面八节都在用这套语法。</p>
 
-  <div class="card blue" id="u1-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-substance-general">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>ICD-11：物质使用障碍诊断框架</h3><span class="module-en">p.181–182</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材原文</strong>ICD-11 较 ICD-10 做了一定程度的修订，主要包括对急性中毒的严重程度进行了分层，引入了“单次有害性使用”这一诊断分类，并且将原来的“有害性使用”改为了“有害使用模式”，进一步强调了物质使用的持续性。同时，ICD-11 也简化了物质依赖的诊断标准，要求在过去 12 个月中反复出现或者在既往 1 个月中持续出现下述 3 条核心症状中的<strong>至少 2 条</strong>即可以诊断。</div></div>
+<p><strong>依赖的 3 条核心症状（教材原文）：</strong></p>
+<ol>
+<li>对物质使用行为难以控制，通常伴有主观强烈的渴求感；对使用某种物质的控制能力受损（指开始或停止使用该物质，以及使用该物质的量及使用环境等各方面的控制力都受到损害），通常（但非必须）还伴有对该物质的渴求。</li>
+<li>物质使用在日常生活中处于优先地位，超过其他兴趣爱好、日常活动、自身责任、健康以及自我照顾等。即使已经有不良后果出现，依旧坚持使用成瘾物质。</li>
+<li>生理特征的出现（神经适应性的产生）：主要表现为耐受性；停止或减少使用后出现戒断症状；再次使用原来物质（或者药理作用相似的物质）可以避免或减轻戒断症状。</li>
+</ol>
+<p><strong>四个概念的教材定义（p.180）——诊断时必须分清：</strong></p>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>教材原文要点</th></tr></thead><tbody>
+<tr><td>依赖</td><td>一组认知、行为和生理症状群；使用者尽管明白滥用成瘾物质会带来问题，仍然继续使用。自我用药导致了耐受性增加、戒断症状和强制性觅药行为。</td></tr>
+<tr><td>滥用（ICD-11 称有害使用）</td><td>一种适应不良方式，反复使用药物导致明显的不良后果（如不能完成重要的工作、学业，损害了躯体和心理健康，导致法律上的问题等）；<strong>强调的是不良后果</strong>。滥用者没有明显的耐受性增加或戒断症状，反之就是依赖状态。</td></tr>
+<tr><td>耐受性</td><td>药物使用者必须增加使用剂量方能获得所需的效果，使用原来的剂量则达不到使用者所追求的效果。</td></tr>
+<tr><td>戒断状态</td><td>停止使用药物、减少使用剂量或使用拮抗剂占据受体后所出现的特殊的心理生理症状群；机制是长期用药后，突然停药引起的适应性的反跳。</td></tr>
+</tbody></table></div>
+<p class="note">页码：概念定义见教材 p.180；ICD-11 诊断标准见教材 p.181–182。</p>
+  </div>
+
+<div class="card blue" id="u1-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>精神活性物质指能够影响人类情绪和行为、改变意识状态，并有致依赖作用的一类化学物质，人们使用这些物质的目的在于取得或保持某些特殊的心理、生理状态。精神活性物质又被称为成瘾物质、药物。</div>
     <p><strong>一句话画像：</strong>这是一类"能改写情绪、意识并让人离不开"的外源化学物质；本章研究的不是物质本身，而是<strong>人与物质之间形成的那段控制关系</strong>。<span class="note">（此句为对教材定义的通俗复述，非新增医学事实）</span></p>
@@ -1423,7 +1449,23 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">06</div><h2>阿片类物质<span class="en">第二节 · Opioids（p.182–184）</span></h2></div>
   <p class="sec-lead">全章治疗写得最细的一节：从受体到三联征，从两条戒断时间轴到三套替代递减方案。抓住"μ 受体—呼吸抑制—纳洛酮"这条命脉。</p>
 
-  <div class="card red" id="u2-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-opioid">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>阿片类物质：特征性临床条件</h3><span class="module-en">p.183–184</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未单列阿片类物质使用障碍的编号诊断条目；其诊断按本章 ICD-11 通用标准（依赖 3 条核心症状取至少 2 条，见“概述”诊断块）。以下为教材给出的特征性临床条件。</div></div>
+<p><strong>① 急性中毒三联症（p.183）：</strong>“当机体大量摄入阿片类物质超过耐受能力后，极易产生急性中毒……常表现为三联症，即<strong>针尖样瞳孔、呼吸抑制及昏迷</strong>。”</p>
+<p><strong>② 戒断出现时间（p.183）：</strong>短效药物（如吗啡、海洛因）一般在停药后 8～12 小时出现戒断症状，持续 7～10 天。长效药物（如美沙酮）戒断症状出现在停药后 1～3 天，性质与短效药物相似，极期在 3～8 天，症状持续数周。</p>
+<p><strong>③ 典型戒断症状两大类（p.183）：</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>教材原文</th></tr></thead><tbody>
+<tr><td>精神症状</td><td>意识障碍；注意力不集中；内感性不适；幻觉或错觉；妄想；记忆减退；判断力减退；情绪改变（烦躁不安、焦虑、静坐不能、虚弱感、抑郁、易激惹、情感脆弱）；精神运动性兴奋或抑制；不能忍受挫折或打击；睡眠障碍（失眠）；人格改变。</td></tr>
+<tr><td>躯体症状或体征</td><td>寒战、体温升高；出汗、心率过速或过缓；手颤加重；流泪、流涕、打哈欠；瞳孔扩大或缩小；全身疼痛；恶心、呕吐、厌食或食欲增加；腹痛、腹泻；粗大震颤或抽搐。</td></tr>
+</tbody></table></div>
+<p class="note">教材以“戒断反应 / 过量与中毒”的临床描述形式给出，未列编号诊断条目；页码 p.183。</p>
+  </div>
+
+<div class="card red" id="u2-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>阿片类物质（opioid）是指任何天然的或合成的、对机体产生类似吗啡效应的一类药物。</div>
     <p><strong>一句话画像：</strong>阿片类是"最强止痛、也最容易停不下来"的一类物质：镇痛与欣快来自 μ 受体，呼吸抑制与缩瞳也来自同一套受体——所以"舒服"和"致命"只差一个剂量。<span class="note">（此句为机制性总结，受体依据见第二栏）</span></p>
@@ -1677,7 +1719,20 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">07</div><h2>大麻<span class="en">第三节 · Cannabis（p.184–186）</span></h2></div>
   <p class="sec-lead">本章最容易被"安全"假象骗过的一节：教材明确"迄今未发现使用大麻致死的病例"，但紧接着说——它的危害在于<strong>破坏正常的生产和生活</strong>，而不是中毒死亡。</p>
 
-  <div class="card red" id="u3-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-cannabis">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>大麻：教材说明与可用条件</h3><span class="module-en">p.184–186</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未单列大麻使用障碍的诊断标准或编号诊断条目；其诊断按本章 ICD-11 通用标准判定。教材对大麻主要描述使用效应与处理，并明确：</div></div>
+<ul>
+<li>“大麻的躯体戒断症状比较轻微，通常不需要特殊处理。”（p.185）</li>
+<li>“迄今未发现有使用大麻致死的病例报告”——大麻所致危害在于破坏正常的生产和生活，并非中毒死亡。（p.185）</li>
+</ul>
+<p class="note">教材以临床描述形式给出，未单列编号诊断条目；页码 p.185。</p>
+  </div>
+
+<div class="card red" id="u3-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <p><strong>植物学身份：</strong>大麻是原产于印度的一年生桑科草本植物，在绝大部分热带和温带地区可以生长。</p>
     <div class="quote"><span class="lab">教材原文</span>四氢大麻酚（tetrahydrocannabinol，THC）是大麻中的主要精神活性成分，不同类型的大麻中四氢大麻酚含量也不相同，大麻烟中含量约为0.5%～5%，而大麻油中四氢大麻酚含量可以高达15%～50%。</div>
@@ -1887,7 +1942,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">08</div><h2>镇静催眠、抗焦虑药<span class="en">第四节 · Sedative-hypnotics &amp; anxiolytics（p.186–187）</span></h2></div>
   <p class="sec-lead">这是"药"与"毒品"身份重叠最严重的一节：BZD 既是临床最常用的抗焦虑/催眠药，也是本章要处理的成瘾物质。核心是"安全窗 + 撤药方案"。</p>
 
-  <div class="card red" id="u4-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-sedative">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>镇静催眠、抗焦虑药：危害与撤药条件</h3><span class="module-en">p.186–188</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未单列镇静催眠/抗焦虑药使用障碍的编号诊断标准，以危害、过量与撤药描述给出。</div></div>
+<ul>
+<li><strong>依赖与撤药（p.187）：</strong>长期使用则存在心理和生理的不良反应、耐受性增加、有效性降低，以及依赖和撤药（戒断）症状等。</li>
+<li><strong>过量（中毒）表现（p.187）：</strong>BZDs 过量会出现过度镇静、精神运动性抑制（口齿不清、定向力障碍、姿势失衡、步态不稳等）。单纯 BZDs 过量引起的呼吸抑制极少出现。</li>
+<li><strong>停药条件（p.187）：</strong>即使是治疗剂量，在较长时间的使用后突然停药也会出现撤药症状（戒断症状）。</li>
+</ul>
+<p class="note">教材以危害与撤药描述形式给出，未列编号诊断条目；页码 p.187。</p>
+  </div>
+
+<div class="card red" id="u4-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <p><strong>教材的分类骨架（按上市时间及药理作用）：</strong></p>
     <div class="grid3">
@@ -2103,7 +2172,25 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">09</div><h2>中枢兴奋剂、致幻剂、吸入剂<span class="en">第五节 · Stimulants, hallucinogens &amp; inhalants（p.188–189）</span></h2></div>
   <p class="sec-lead">教材把三类"作用方向完全不同"的物质放在同一节：ATS 踩油门，致幻剂改知觉，吸入剂直接换掉肺里的氧。三者的共同点是——都可能要命。</p>
 
-  <div class="card red" id="u5-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-stimulant">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>中枢兴奋剂、致幻剂、吸入剂：识别条件</h3><span class="module-en">p.188–189</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未单列这三类物质的编号诊断标准；对苯丙胺类兴奋剂（ATS）以急性中毒分度描述作为识别依据，并说明其戒断特点。</div></div>
+<div class="table-wrap"><table><thead><tr><th>中毒程度</th><th>教材原文表现</th></tr></thead><tbody>
+<tr><td>轻度</td><td>瞳孔扩大、血压升高、脉搏加快、出汗、口渴、呼吸困难、震颤、反射亢进、头痛、兴奋躁动等症状</td></tr>
+<tr><td>中度</td><td>精神错乱、谵妄、幻听、幻视、被害妄想等精神症状</td></tr>
+<tr><td>重度</td><td>心律失常、痉挛、循环衰竭、出血或凝血、高热、胸痛、昏迷甚至死亡</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>戒断（p.188–189）：</strong>“ATS 滥用者在突然停吸后一般不会出现类似阿片类药物依赖者、酒精依赖者的严重躯体戒断症状”。</li>
+<li><strong>致幻剂、吸入剂：</strong>教材未列出诊断标准；吸入剂“主要致死原因是使人急性缺氧”。（p.189）</li>
+</ul>
+<p class="note">教材以急性中毒分度与戒断特点描述给出，未列编号诊断条目；页码 p.188–189。</p>
+  </div>
+
+<div class="card red" id="u5-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>中枢神经系统兴奋剂，或称精神兴奋剂（psychostimulants），是指主要通过增加单胺类神经递质活性而发挥主要效用的药物，主要包括可卡因和苯丙胺类兴奋剂。</div>
     <div class="grid3">
@@ -2361,7 +2448,24 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">10</div><h2>酒精<span class="en">第六节 · Alcohol（p.189–192）</span></h2></div>
   <p class="sec-lead">全章临床风险最高的一节：戒断可以在几小时内开始，也可以在第 3～4 天变成要命的震颤谵妄。把"6～12 小时 → 24～36 小时 → 48～72 小时 → 3～4 天"这条轴背下来，本节就立住了。</p>
 
-  <div class="card red" id="u6-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-alcohol">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>酒精：依赖定义与戒断分型</h3><span class="module-en">p.190–191</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未列酒精使用障碍的编号诊断条目，以描述性定义与临床分型给出。</div></div>
+<p><strong>① 酒精依赖（p.190）：</strong>长期饮酒后出现的特定饮酒模式。主要表现为特定饮酒方式、特征性的觅酒行为、耐受性增加、戒断症状、晨饮、对酒精的渴求、多次戒断屡戒屡败等。</p>
+<p><strong>② 酒精戒断综合征（p.190–191）：</strong>酒精依赖的患者在突然停止饮酒后出现的一系列心理和生理不适症状。可分为：</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>教材原文时间与表现</th></tr></thead><tbody>
+<tr><td>单纯性酒精戒断反应</td><td>一般发生在断酒后 6～12 小时，开始有手抖、出汗、恶心，继之出现焦虑不安、无力等精神症状，患者有强烈的饮酒渴望；断酒后 24～36 小时可见发热、心悸、唾液分泌增加、恶心呕吐等，体征上可有眼球震颤、瞳孔散大、血压升高等；戒断反应在 48～72 小时达到高峰，继之症状逐渐减轻，4～5 天后躯体反应基本消失。</td></tr>
+<tr><td>酒精性癫痫</td><td>有大约 30% 的患者在戒酒期间出现癫痫样痉挛发作，表现为意识丧失、四肢抽搐、两眼上翻、角弓反张、口吐白沫等，持续时间不定，一般在 5～15 分钟后意识恢复。</td></tr>
+<tr><td>酒精戒断性谵妄</td><td>严重的慢性酒精中毒患者，如果突然断酒，大概在断酒后 3～4 天，可出现震颤谵妄；最重要的特征是全身肌肉伴有粗大的震颤，症状昼轻夜重；如果处理不当，患者常因高热、脱水、衰竭、感染、外伤而死亡，死亡率大概在 5%。</td></tr>
+</tbody></table></div>
+<p><strong>③ 急性酒精中毒（p.190）：</strong>患者一次大量饮酒后表现出自制力差、兴奋话多、言行轻佻、不加考虑等类似轻躁狂的兴奋期症状；随后出现言语零乱、步态不稳、困倦嗜睡等麻痹期症状。可伴有轻度意识障碍，但记忆力和定向力多保持完整。</p>
+<p class="note">教材以描述性定义与临床分型给出，未列编号诊断条目；页码 p.190–191。</p>
+  </div>
+
+<div class="card red" id="u6-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>酒精使用障碍已经成为全球范围严重的公共卫生问题和社会问题。</div>
     <p><strong>一句话画像：</strong>酒精是"合法、易得、被文化包裹"的中枢抑制剂；它先让人话多冲动，再让人站不稳、睡过去，长期则把肝、神经和记忆一起拖下水。<span class="note">（此句为教材药理与后果的通俗复述，非新增医学事实）</span></p>
@@ -2687,7 +2791,20 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">11</div><h2>尼古丁<span class="en">第七节 · Nicotine（p.192–194）</span></h2></div>
   <p class="sec-lead">本章唯一"治疗写得比危害更细"的物质：5 种 NRT、3 种处方药、1 种疫苗思路，再加心理与中医。重点是把<strong>药名—机制—剂量—疗程—禁忌</strong>配成对。</p>
 
-  <div class="card red" id="u7-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-nicotine">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>尼古丁：依赖与戒断条件</h3><span class="module-en">p.192–193</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未单列尼古丁依赖的编号诊断标准，以药理作用与戒断症状描述给出。</div></div>
+<ul>
+<li>“尼古丁（烟碱，nicotine）是烟草中主要的依赖性成分。”研究证明，尼古丁依赖者通过改变吸烟量、频度、吸进呼吸道的深度等来维持体内尼古丁的水平。（p.192–193）</li>
+<li>“当依赖形成后突然戒断时，会出现唾液分泌增加、头痛、失眠、易激惹等戒断症状，使吸烟者难以摆脱尼古丁的控制。”（p.193）</li>
+</ul>
+<p class="note">教材以依赖成分与戒断症状描述给出，未列编号诊断条目；页码 p.192–193。</p>
+  </div>
+
+<div class="card red" id="u7-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>尼古丁是全球使用最广泛的三种精神活性物质之一，另外两种是咖啡因和酒精。</div>
     <p><strong>一句话画像：</strong>尼古丁是"最快建立依赖、也最容易反复"的合法成瘾物：一支烟几秒钟就把药物送进脑，戒断时唾液增多、头痛、失眠、易激惹，让人再点一支。<span class="note">（此句为教材药理与戒断表现的通俗复述）</span></p>
@@ -2897,7 +3014,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">12</div><h2>咖啡因<span class="en">第八节 · Caffeine（p.194–195）</span></h2></div>
   <p class="sec-lead">本章篇幅最短、却最贴近日常的一节：教材只写"药理 + 危害"，<strong>没有治疗章节</strong>。两个数字必须记牢：每天 1.5g 以上可中毒，低至 100mg/d 也能产生耐受。</p>
 
-  <div class="card red" id="u8-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-caffeine">
+<div class="module-head"><span class="module-index">诊断要点</span><h3>咖啡因：剂量阈值与戒断表现</h3><span class="module-en">p.195</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📌</div><div class="callout-body"><strong>教材说明</strong>教材未列咖啡因使用障碍的编号诊断条目，以剂量阈值、耐受与戒断表现给出。</div></div>
+<ul>
+<li><strong>中毒阈值：</strong>“大量饮用咖啡（每天 1.5g 以上咖啡因）可能导致咖啡因中毒。”中枢神经系统症状包括焦虑增加、躁动、失眠以及情绪变化；其他症状包括心动过速、高血压、心律失常和胃肠道功能紊乱。</li>
+<li><strong>耐受：</strong>“长期使用咖啡因，即使每天常规剂量低至 100mg，也会养成习惯，产生耐受性，停用可能会产生轻度戒断症状。”；“750～1 200mg 的高剂量咖啡因更有可能导致个体产生耐受性。”</li>
+<li><strong>戒断：</strong>“大量饮用咖啡的人在戒断时会出现头痛（最常见症状）、困倦、疲劳、情绪欠佳、注意力难以集中，以及对咖啡因渴求等。戒断症状通常缓慢产生，1～2 天后达到高峰，然后在几天内消失。再次服用咖啡因能迅速缓解戒断症状。”</li>
+</ul>
+<p class="note">教材以剂量阈值与戒断表现描述给出，未列编号诊断条目；页码 p.195。</p>
+  </div>
+
+<div class="card red" id="u8-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>咖啡因是世界上使用最广泛的精神活性物质之一。</div>
     <p><strong>一句话画像：</strong>咖啡因是"最合法的兴奋剂"：提神、利尿、兴奋心肌，也会偷走睡眠；量不大时是习惯，量大时是中毒，停用时是头痛。<span class="note">（此句为教材药理与危害的通俗复述）</span></p>
@@ -3095,7 +3226,29 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="sec-head"><div class="badge">13</div><h2>成瘾行为所致障碍<span class="en">第九节 · Gambling &amp; gaming disorder（p.195–196）</span></h2></div>
   <p class="sec-lead">本章的"新大陆"：ICD-11 把赌博障碍移入本章，并首次纳入游戏障碍。二者没有外源化学物质，却共享同一套"控制受损—优先地位—持续升级"的成瘾逻辑。</p>
 
-  <div class="card red" id="u9-1">
+    
+
+  <!-- 诊断标准 -->
+  <div class="module module-diagnosis" id="diag-behavioral-addiction">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>赌博障碍 / 游戏障碍诊断标准</h3><span class="module-en">p.195–196</span></div>
+<p><strong>赌博障碍（ICD-11 诊断标准，p.195）：</strong>表现为持续而反复的赌博行为模式，包括在线的（即互联网上进行的）或线下的，同时有以下表现：</p>
+<ol>
+<li>控制赌博行为的能力受损（例如，对开始赌博、赌博频率、赌博强度、赌博持续时间、结束赌博、赌博行为的背景失去控制）；</li>
+<li>赌博在生活中的优先程度不断增加，超出其他的兴趣或日常活动；</li>
+<li>虽然已出现负面后果，但赌博行为仍持续或不断升级。</li>
+</ol>
+<p>这种行为模式必须足够严重，导致个人、家庭、社交、学业、职业或其他重要领域功能的显著损害。赌博行为模式可以是持续性的、发作性的或反复性的。<strong>诊断赌博障碍，要求存在明显的赌博行为及其他相关特征，并且持续了一段时间（至少 12 个月）。如果在满足所有其他诊断需求的基础上症状十分严重，则持续时间的要求可适当放宽。</strong></p>
+<p><strong>鉴别（p.195）：</strong>赌博障碍应与打赌、躁狂患者的过度赌博、人格障碍以及精神活性物质滥用伴发赌博行为等疾病相鉴别。</p>
+<p><strong>游戏障碍（p.195–196）：</strong>教材指出 ICD-11“首次将游戏障碍纳入诊断标准”，并将游戏障碍和赌博障碍都进一步分为在线和离线两种模式；但<strong>教材未列出游戏障碍的编号诊断条目</strong>，仅描述其心理特征：</p>
+<ol>
+<li>渴求增加：奖赏系统在成瘾的形成和维持中发挥着重要作用……主要表现出渴求增加、耐受性增强、戒断反应等临床特征。</li>
+<li>冲动控制能力下降：成瘾的核心要素是对自身冲动控制能力的降低……游戏成瘾个体无法对游戏行为产生足够的控制力。</li>
+<li>决策能力受损：决策过程是一个权衡利弊的过程……部分原因在于游戏成瘾者决策能力受损。</li>
+</ol>
+<p class="note">教材说明：赌博障碍的 ICD-11 诊断标准为原文逐条引用；游戏障碍教材以“心理特征”描述给出，未列编号条目。页码 p.195–196。</p>
+  </div>
+
+<div class="card red" id="u9-1">
     <h3 class="col-title"><span class="idx">第一栏</span>疾病画像</h3>
     <div class="quote"><span class="lab">教材原文</span>赌博是指参与以赢钱为目的，由机会决定其结局的游戏或类似游戏的活动。赌博障碍（gambling disorder）是一种持续或反复的赌博行为模式，它不仅是一种简单的不良行为，还是一种持续性和复发性的脑病。</div>
     <div class="quote"><span class="lab">教材原文</span>游戏障碍（gaming disorder，GD）是一种行为成瘾，好发于亚洲、青少年、男性群体。</div>

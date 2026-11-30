@@ -846,6 +846,10 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 诊断标准板块 */
+.module-diagnosis{border-left:4px solid #E11D48}
+.module-diagnosis .module-index{background:#E11D48}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -1242,7 +1246,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-gad">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.115）</strong>GAD 以过度的焦虑和担忧为主要临床表现，且至少持续数月，并导致具有临床意义的心理痛苦或功能损害。ICD-11 中GAD 的诊断要点如下：其特征是患者有明显的焦虑症状，焦虑对象无所不在（即“自由浮动的焦虑”），或担心内容为日常琐事，通常涉及家庭、健康、财务、学习或工作，连同其他症状，如肌肉紧张、运动性不安、交感神经过度活动、主观体验紧张、注意力难以保持、易激惹、睡眠障碍等。这些症状出现至少数月，导致个人、家庭、社会、教育、职业或其他重要功能的显著困扰或损害。</div></div>
+<div class="card-grid">
+  <div class="card"><p><b>核心症状：</b>明显焦虑，焦虑对象无所不在（“自由浮动的焦虑”），或担心日常琐事（家庭、健康、财务、学习、工作）。</p></div>
+  <div class="card"><p><b>伴随症状：</b>肌肉紧张、运动性不安、交感神经过度活动、主观体验紧张、注意力难以保持、易激惹、睡眠障碍。</p></div>
+  <div class="card"><p><b>病程：</b>上述症状出现<b>至少数月</b>。</p></div>
+  <div class="card"><p><b>功能损害：</b>导致个人、家庭、社会、教育、职业或其他重要功能的<b>显著困扰或损害</b>。</p></div>
+</div>
+<p><b>与相关障碍的鉴别（教材原文）：</b>惊恐障碍为急性焦虑发作，担心死亡或失控；社交焦虑障碍表现为担心他人的评价；分离焦虑障碍表现为担心依恋对象的离开；强迫症的焦虑继发于强迫思维，常伴有大量的强迫或仪式化行为；疾病焦虑障碍表现为对身体健康的过度关注和适应不良的疾病行为；进食障碍的焦虑表现为身材焦虑，过度关注体重。</p>
+<div class="callout callout-info"><div class="callout-icon">ℹ️</div><div class="callout-body"><strong>形式说明</strong>教材以 ICD-11 诊断要点段落形式给出，未编号分条。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="case-card">
           <div class="case-meta"><span>教材原文（摘要整理）</span><span>典型病例</span><span>GAD</span></div>
@@ -1477,7 +1495,26 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-panic">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.118）</strong>ICD-11 惊恐障碍的诊断要点如下。</div></div>
+<p><b>1. 基本（必要）特征</b></p>
+<ol>
+  <li><b>反复出现的惊恐发作：</b>以数个典型症状快速同时出现为特征的强烈恐惧或忧虑散在发作。症状包括但不限于：心悸或心率加快、出汗、颤抖、呼吸急促感、窒息感、胸痛、恶心或腹部不适、眩晕感或头晕感、发冷或潮热、刺痛感或四肢缺乏感觉（即感觉异常）、人格解体或现实解体、害怕失控或“发疯”、濒死恐惧。</li>
+  <li><b>至少部分惊恐发作是非预期的：</b>这些发作不限于特定的刺激或环境，而是“突如其来”的。</li>
+  <li><b>发作后的持续担忧：</b>患者持续（如数周）担忧或担心再次发作，或担心其可被感知的负面意义（如生理症状可能是心肌梗死的症状），或采取某些行为避免再次发作（如仅在有可信的人陪伴时才肯出门）。</li>
+  <li><b>排除其他精神障碍所致：</b>惊恐发作不限于另一种精神障碍引发焦虑的情况。</li>
+  <li><b>排除躯体疾病与物质所致：</b>症状并非其他健康问题（如嗜铬细胞瘤）的表现，也不能归因于物质或药物（如咖啡、可卡因）作用于中枢神经系统的直接效应或其戒断反应（如酒精、苯二氮䓬类药物）。</li>
+  <li><b>功能严重损害：</b>症状导致个人、家庭、社会、教育、职业或其他重要方面的功能严重损害，如果要维持功能，则只能通过巨大的额外努力实现。</li>
+</ol>
+<div class="card-grid">
+  <div class="card"><p><b>其他临床特征：</b>单次惊恐发作通常仅持续数分钟，部分可持续更久。惊恐发作的频率和严重程度个体差异大（如 1 天多次或 1 个月几次）。</p></div>
+</div>
+<div class="callout callout-danger"><div class="callout-icon">🚫</div><div class="callout-body"><strong>惊恐发作 ≠ 惊恐障碍</strong>教材原文：惊恐发作可发生于其他焦虑及恐惧相关障碍，也可以见于其他精神障碍，因此，存在惊恐发作本身并不足以做出惊恐障碍的诊断。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="case-card">
           <div class="case-meta"><span>教材原文（摘要整理）</span><span>典型病例</span><span>PD</span></div>
@@ -1696,7 +1733,22 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-agoraphobia">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.120）</strong>ICD-11 中场所恐惧症的核心特征如下。</div></div>
+<ol>
+  <li>置身于多种难以逃离或难以获得帮助的情境时，产生或预期产生明显且过度的恐惧或焦虑，这些情境包括乘公共交通工具、置身于人群、独自离家、在商场剧院或排队。</li>
+  <li>个体对这些情境感到持续的恐惧或焦虑，因为害怕其导致特定的不良后果，如惊恐发作、惊恐症状或其他失能（如跌倒）或令人尴尬的躯体症状（如失禁）。</li>
+  <li>患者主动回避以上情境，只有特定情况下（如有人陪伴时）才会进入，否则就会承受强烈的恐惧或焦虑。</li>
+  <li>症状并非短暂出现，而是持续一段时间（如至少数月）。</li>
+  <li>症状不能更好地用其他精神障碍解释（如妄想性障碍中的偏执观念、抑郁障碍中的社交退缩）。</li>
+  <li>症状导致患者对体验持续的焦虑症状感到明显痛苦，或导致患者的个人、家庭、社会、教育、职业或其他重要方面的功能严重损害。如果要使功能得以维持，则只能通过付出大量的额外努力。</li>
+</ol>
+<div class="callout callout-info"><div class="callout-icon">🔍</div><div class="callout-body"><strong>关键鉴别（教材原文）</strong>害怕、焦虑或回避仅局限于广场恐怖情境中的一种，应诊断为特定恐怖症（情境型）；恐惧对象是分离（依恋对象）为分离焦虑障碍；焦点是害怕他人负面评价为社交焦虑障碍；当症状符合惊恐障碍诊断标准，且与惊恐发作有关的回避行为未延伸到对两种或多种广场恐怖情景的回避时，不应诊断为场所恐惧症。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📚</div>
@@ -1914,7 +1966,20 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-sad">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.121）</strong>在 ICD-11 中诊断要点如下。</div></div>
+<ol>
+  <li>个体在一个或多个社交情境时持续出现显著和过度的恐惧或焦虑。例如，社交互动（谈话）、被观看（吃、喝的时候），以及在他人面前表演（演讲时）。</li>
+  <li>个体担心自己的言行或表现出的焦虑症状会被他人负面评价。</li>
+  <li>个体会持续回避相关社交场景，或带着强烈的恐惧或焦虑去忍受。</li>
+</ol>
+<p><b>病程与损害：</b>上述症状会持续数月，给个体带来严重痛苦，或导致其个人、家庭、社会、教育、职业等功能的严重受损。</p>
+<div class="callout callout-info"><div class="callout-icon">🔍</div><div class="callout-body"><strong>关键鉴别（教材原文）</strong>正常害羞本身不是病理性，但当害羞在社会职业和其他重要领域功能上存在显著负面影响，且符合社交焦虑障碍全部诊断标准时，应诊断为社交焦虑障碍；社交焦虑障碍恐惧的是社交相关情境中他人的评判，而不是社交情境本身（与特殊恐怖症鉴别）；回避型人格障碍的回避模式更宽泛、几乎没有亲密关系；精神分裂症还存在其他精神病性症状的证据。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📚</div>
@@ -2052,7 +2117,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-specific-phobia">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.122）</strong>患者的恐惧或回避对象局限于特定的物体、场景或活动。这些恐惧是过分的、不合理的和持久的。尽管患者主观上意识到自己的恐惧是过度且不符合现实的，但并不能减少他们的恐惧。患者面对恐惧对象时产生异乎寻常的恐惧，可致脸红、出汗、心慌、血压变化、恶心、无力，甚至昏厥等。患者为减少恐惧而采取回避行为。</div></div>
+<div class="card-grid">
+  <div class="card"><p><b>恐惧对象：</b>局限于特定的物体、场景或活动；多是特定的自然环境（高处、雷鸣、黑暗）、动物（昆虫）、行为（注射）、情景（飞行、电梯、密闭空间）等。</p></div>
+  <div class="card"><p><b>性质：</b>恐惧是过分的、不合理的和持久的；患者主观上意识到恐惧过度且不符合现实，但并不能减少恐惧。</p></div>
+  <div class="card"><p><b>行为：</b>为减少恐惧而采取回避行为；社会功能损害程度取决于患者对恐惧情境的回避程度。</p></div>
+  <div class="card"><p><b>特殊类型：</b>血液-损伤-注射恐惧与其他恐惧不同，其可导致心动过缓，易出现晕厥，而不是心率加快。</p></div>
+</div>
+<p><b>鉴别（教材原文）：</b>强迫性障碍的恐惧源于强迫思维，担心自我失去控制给自己或他人带来伤害，或做出违背自己道德标准的行为；恐惧症患者对其恐惧的不合理性有深刻的认识，且无其他精神分裂症的核心症状（与精神分裂症鉴别）；物质使用（如致幻剂）、中枢神经系统肿瘤和脑血管疾病等非精神科躯体疾病也会导致恐惧障碍。</p>
+<div class="callout callout-info"><div class="callout-icon">ℹ️</div><div class="callout-body"><strong>形式说明</strong>教材未单列编号诊断标准，以临床描述与鉴别要点形式给出。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📚</div>
@@ -2168,7 +2247,25 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-separation-anxiety">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.123）</strong>ICD-11 中分离焦虑障碍的诊断要点如下。个体与其依恋对象（即与个体存在深厚情感联结的人）分离时出现显著且过度的恐惧或焦虑。</div></div>
+<p><b>分离相关恐惧或焦虑的表现（取决于个体发育水平，教材原文列举）：</b></p>
+<ol>
+  <li>持续担心伤害或某些其他不良事件（如被绑架）会导致与依恋对象分离。</li>
+  <li>不愿或拒绝去上学或工作。</li>
+  <li>与依恋对象分离相关的反复、过度的痛苦（如发脾气、社会退缩）。</li>
+  <li>依恋对象不在附近时，不愿或拒绝睡觉。</li>
+  <li>在与依恋对象分离的场合（如离开家去上学或工作）出现躯体症状，如恶心、呕吐、腹痛、头痛。</li>
+  <li>症状非一过性，已持续存在较长时间（如至少数月）。</li>
+  <li>症状无法用另一种精神与行为障碍更好地解释（如场所恐惧症）。</li>
+  <li>症状足够严重，以至于持续存在的焦虑症状已导致显著痛苦或导致个人、家庭、社会、教育、职业或其他重要领域功能的显著受损。</li>
+</ol>
+<div class="callout callout-info"><div class="callout-icon">ℹ️</div><div class="callout-body"><strong>形式说明</strong>教材以 ICD-11 诊断要点段落形式给出，未编号分条。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📚</div>
@@ -2292,7 +2389,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准 -->
+        <div class="module module-diagnosis" id="diag-selective-mutism">
+<div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+<div class="callout callout-warning"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.123）</strong>ICD-11 中选择性缄默症的核心特征包括：</div></div>
+<ol>
+  <li>持续选择性讲话，在特定社交情境下（通常在家里）表现出充分的语言能力，但是在另外的场合（通常在学校）则持续不能讲话。</li>
+  <li>困扰持续至少 1 个月，不限于入学的第 1 个月。</li>
+  <li>困扰并非因为缺乏社交情景所需的口语知识，或对所需口语感到不适。</li>
+  <li>这些症状不能用其他精神障碍更好地解释（如神经发育障碍中的孤独症谱系障碍或发育性语言障碍）。</li>
+  <li>选择性讲话足以妨碍患者的学习成就或社交交流，或与其他生活重要方面的功能严重损害相关。</li>
+</ol>
+<div class="callout callout-danger"><div class="callout-icon">🚫</div><div class="callout-body"><strong>确诊时还应排除（教材原文）</strong>①刚入学第 1 个月，因对环境感到陌生而不愿说话，这仅算环境适应问题；②不具备在特定社交情境所需的知识或语言，或因身体不舒服而缄默；③儿童在精神分裂症、身心发展障碍等精神问题发作时，在需要说话的特定社交场合不说话。这三种情况不能诊断为选择性缄默症。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Case</span></div>
         <div class="callout callout-example">
           <div class="callout-icon">📚</div>

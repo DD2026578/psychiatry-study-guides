@@ -846,6 +846,10 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 诊断标准板块 */
+.module-diagnosis{border-left:4px solid #E11D48}
+.module-diagnosis .module-index{background:#E11D48}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -1220,7 +1224,40 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       </div>
 
       <!-- 第四栏 -->
-      <div class="module module-case">
+      <!-- 诊断标准（教材 p.104-105） -->
+        <div class="module module-diagnosis" id="diag-depressive-disorder">
+          <div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+
+          <div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.104）</strong>临床依据的抑郁障碍诊断标准长期参考 ICD-10 以及 DSM-5。ICD-10 中抑郁障碍的诊断标准包括<b>三条核心症状</b>和<b>七条附加症状</b>。</div></div>
+
+          <div class="card-grid">
+            <div class="card"><div class="card-header"><span class="card-icon">1️⃣</span><span class="card-title">ICD-10 三条核心症状</span></div><div class="card-body">
+              <ol><li>心境低落</li><li>兴趣和愉快感丧失</li><li>导致劳累增加和活动减少的精力降低</li></ol>
+            </div></div>
+            <div class="card"><div class="card-header"><span class="card-icon">2️⃣</span><span class="card-title">ICD-10 七条附加症状</span></div><div class="card-body">
+              <ol><li>注意力降低</li><li>自我评价和自信降低</li><li>自罪观念和无价值感</li><li>认为前途暗淡悲观</li><li>自伤或自杀的观念或行为</li><li>睡眠障碍</li><li>食欲减退</li></ol>
+            </div></div>
+          </div>
+
+          <p><b>ICD-11 诊断总则：</b>抑郁障碍的诊断需基于<b>一次或多次的抑郁发作</b>，并且<b>没有躁狂、混合或轻躁狂发作史</b>，可分为单次发作的抑郁障碍和复发性抑郁障碍。按照目前发作的严重程度（轻、中、重）、伴或不伴精神病性症状进一步分类。严重程度不仅取决于症状的数目，也取决于症状的严重程度以及对功能的损害。<b>如果出现了精神病性症状，那么抑郁障碍的严重程度至少是中度发作。</b></p>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>严重程度</th><th>教材描述（p.105）</th></tr></thead>
+            <tbody>
+              <tr><td><b>轻度抑郁发作</b></td><td>症状表现程度较轻。患者常为症状而困扰，在某个功能维度（如个人、家庭、社会、教育、职业或其他重要的功能维度）有一些困难。发作期间<b>没有幻觉或妄想</b>。</td></tr>
+              <tr><td><b>中度抑郁发作</b></td><td>有少许症状表现程度突出或总体出现大量轻度抑郁症状。患者通常在<b>多个功能维度有相当的困难</b>。</td></tr>
+              <tr><td><b>重度抑郁发作</b></td><td>较多或大多数症状表现突出，或某些症状表现尤为突出。患者<b>无法在多数功能维度保有功能</b>。</td></tr>
+            </tbody>
+          </table></div>
+
+          <p><b>伴有精神病性症状：</b>符合<b>中、重度</b>抑郁发作的诊断标准，并存在妄想、幻觉或抑郁性木僵等症状。妄想一般涉及<b>自罪、贫穷或灾难迫在眉睫</b>的观念，患者自认为对灾难降临负有责任；幻觉多为<b>幻听和幻嗅</b>，幻听常为诋毁或指责性的声音，幻嗅多为污物腐肉的气味。</p>
+
+          <p><b>附加限制条件：</b>伴有显著的焦虑症状、伴有忧郁特征、围产期内的目前发作、伴有季节性发作。<b>伴有忧郁特征</b>的定义为：兴趣缺乏、缺少情绪反应性、早醒、晨重暮轻、精神运动性激越或迟滞、食欲不佳和体重下降。</p>
+
+          <p><b>发作阶段：</b>①目前处于抑郁发作期——目前的症状达到抑郁发作的诊断标准；②目前为部分缓解——目前已不符合抑郁发作的定义性需求，但仍可能残留一些显著的情感症状；③目前为完全缓解——目前已无任何显著的情感症状。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3><span class="module-en">Textbook Examples</span></div>
 
         <div class="callout callout-info"><div class="callout-icon">📖</div><div class="callout-body"><strong>来源说明</strong>教材第八章<b>未提供完整病程的临床病例</b>，仅在症状描述中穿插了若干简短举例。以下逐条标注“教材举例”，不补造年龄、化验、剂量与时间阈值。</div></div>
@@ -1542,7 +1579,20 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         </div>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准（教材 p.105） -->
+        <div class="module module-diagnosis" id="diag-dysthymia">
+          <div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+
+          <div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.105）</strong></div></div>
+
+          <p>恶劣心境障碍的特征是<b>持续性抑郁情绪（即持续 2 年或更长）</b>，持续一天中大部分时间，而且持续的天数较多。<b>儿童和青少年抑郁情绪表现为普遍易怒。</b></p>
+
+          <p>抑郁情绪伴随其他症状：活动兴趣或快乐明显减弱、注意力不集中或犹豫不决、感到自我价值低、过度或不适当的内疚、对未来无望、睡眠不安或睡眠增加、食欲减弱或增加等，精力不足或疲劳。</p>
+
+          <div class="callout callout-warning"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>关键排除条件</strong>在疾病的前 2 年，<b>从未有过 2 周时间</b>，其症状的数量和持续时间足以满足抑郁症发作的诊断要求。</div></div>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-info"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材未提供恶劣心境障碍的临床病例或具体举例。</strong>本章对恶劣心境的描述以定义、病程与症状清单为主。此处不作虚构病例；可在“病例实战”中看到仅使用教材症状搭建的教学演练情境，并会明确标注“非教材原文”。</div></div>
       </div>
@@ -1645,7 +1695,16 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         <p class="table-note">一句话：症状“两边都占”，但“两边都不够”；痛苦和功能损害必须真实存在。</p>
       </div>
 
-      <div class="module module-case">
+      <!-- 诊断标准（教材 p.105） -->
+        <div class="module module-diagnosis" id="diag-mixed-anxiety-depression">
+          <div class="module-head"><span class="module-index">诊断标准</span><h3>诊断标准</h3><span class="module-en">Diagnostic Criteria</span></div>
+
+          <div class="callout"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材原文（第9版 p.105）</strong></div></div>
+
+          <p>混合性抑郁和焦虑障碍是指在 <b>2 周及以上时间的大部分时间</b>同时出现抑郁和焦虑症状，但抑郁或焦虑症状的<b>严重程度、数量或持续时间</b>，均不足以诊断为其他抑郁障碍或焦虑及恐惧相关障碍。这些症状在个人、家庭、社会、教育、职业或其他重要的功能领域导致了<b>严重痛苦或严重损害</b>。</p>
+        </div>
+
+        <div class="module module-case">
         <div class="module-head"><span class="module-index">第四栏</span><h3>教材典型案例</h3></div>
         <div class="callout callout-info"><div class="callout-icon">📖</div><div class="callout-body"><strong>教材未提供混合性抑郁和焦虑障碍的病例或举例。</strong>本章仅给出定义、时间门槛与三条分流规则。此处不作虚构；病例实战中的相关情境将明确标注“教学演练，非教材原文”，且只使用教材描述过的症状。</div></div>
       </div>
