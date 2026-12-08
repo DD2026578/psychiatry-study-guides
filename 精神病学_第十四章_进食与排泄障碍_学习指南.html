@@ -846,6 +846,11 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 题面边界提示：解析已声明「教材未给」的题目 */
+.brief .tb-note{display:block;margin-top:6px;font-style:normal;font-size:.78rem;line-height:1.6;
+  color:var(--muted);opacity:.9}
+.brief .tb-note::before{content:"※ ";color:var(--primary,currentColor)}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -2799,7 +2804,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 10 题</span><span class="qtype">简答题</span><span class="diff">难</span></div>
-    <p class="brief">简述神经性厌食的治疗原则与两个阶段的目标。</p>
+    <p class="brief">简述神经性厌食的治疗原则与两个阶段的目标。<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>参考答案：</strong>
       <ol>
@@ -2813,7 +2818,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 11 题</span><span class="qtype">案例分析题</span><span class="diff">中</span></div>
-    <p class="brief">某 17 岁女性，近一年反复出现无法控制的暴食，每周 3～4 次，吃到腹胀难受为止；暴食后常自行催吐，并间断服用泻药。她非常怕胖，体重一直在正常范围。内科检查未发现躯体疾病。请回答：最可能的诊断是什么？需要与哪些情况鉴别？治疗原则是什么？</p>
+    <p class="brief">某 17 岁女性，近一年反复出现无法控制的暴食，每周 3～4 次，吃到腹胀难受为止；暴食后常自行催吐，并间断服用泻药。她非常怕胖，体重一直在正常范围。内科检查未发现躯体疾病。请回答：最可能的诊断是什么？需要与哪些情况鉴别？治疗原则是什么？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>1. 最可能诊断：</strong>神经性贪食。依据：暴食与不适当代偿均达到“每周至少 1 次、持续至少 1 个月”；有怕胖与对体重体形的过度关注；体重在正常范围；不符合神经性厌食的低体重标准；内科未发现躯体疾病。<br>
       <strong>2. 鉴别：</strong>①神经性厌食（暴食-清除模式）——若体重低到符合神经性厌食则改诊断；②暴食障碍——若没有规律代偿则诊断暴食障碍；③间脑病变、颞叶癫痫等器质性/继发性暴食——问嗜睡、体温调节、水盐代谢、抽搐史，查脑电图/CT；④精神分裂症继发暴食——看有无精神病性症状。<br>
@@ -2824,7 +2829,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 12 题</span><span class="qtype">案例分析题</span><span class="diff">难</span></div>
-    <p class="brief">某 7 岁男孩，近半年反复夜间尿床，每周约 3 次，持续超过 3 个月；白天排尿正常，无发热、尿痛，无脊柱外伤史。家长常因尿床责骂他。请回答：最可能的诊断及诊断依据？需要排除哪些器质性疾病？处理原则与一线治疗是什么？</p>
+    <p class="brief">某 7 岁男孩，近半年反复夜间尿床，每周约 3 次，持续超过 3 个月；白天排尿正常，无发热、尿痛，无脊柱外伤史。家长常因尿床责骂他。请回答：最可能的诊断及诊断依据？需要排除哪些器质性疾病？处理原则与一线治疗是什么？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>1. 诊断：</strong>遗尿症（夜间遗尿）。依据：年龄≥5 周岁仍不能自主排尿；遗尿每周至少 2 次、连续至少 3 个月；以夜间为主；无尿痛、发热等提示感染的表现；无脊柱外伤史。<br>
       <strong>2. 排除：</strong>脊柱裂、尿道狭窄、泌尿系感染或结构异常；还需排除精神发育迟滞、尿路梗阻、泌尿系统感染或畸形引起的遗尿。<br>
@@ -3171,7 +3176,9 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       if (!opts.length) { return; }
 
       /* 正确答案先记入内存：预标 correct 优先（记录后立即移除，消除剧透），
-         否则从解析文本「答案：X / 答案 X」提取（不改动任何文字） */
+         否则只从解析区的答案标签 <strong>答案：X</strong> 提取并去重。
+         不再扫描整段解析正文——正文常以「D 错：…」「A、B、C、D 均为…」
+         「D2 四通路…」等开头，会把无关字母吞进答案集。 */
       var ansKeys = [];
       var preset = opts.filter(function (o) { return o.classList.contains('correct'); });
       preset.forEach(function (o) { o.classList.remove('correct'); });
@@ -3179,10 +3186,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         ansKeys = preset.map(keyOf);
       } else {
         var dt = q.querySelector('details');
-        var txt = dt ? dt.textContent : '';
+        var ansTag = dt ? (dt.querySelector('.dbody > strong') || dt.querySelector('strong')) : null;
+        var txt = ansTag ? ansTag.textContent : '';
         var m = txt.match(/答案\s*[:：]?\s*([A-Za-z](?:[\s、,，·和及]*[A-Za-z])*)/);
         if (m) {
-          ansKeys = m[1].match(/[A-Za-z]/g) || [];
+          ansKeys = (m[1].match(/[A-Za-z]/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
         } else {
           var m2 = txt.match(/答案\s*[:：]?\s*(正确|错误)/);
           if (m2) { ansKeys = [m2[1]]; }

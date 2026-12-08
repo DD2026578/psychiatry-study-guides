@@ -704,6 +704,9 @@ tr.is-hidden{display:none}
   letter-spacing:.06em;color:var(--accent2);padding:5px 0;
 }
 .q-explain p{margin:6px 0 0;padding:10px 12px;background:var(--bg-tint);border-radius:var(--radius-sm)}
+/* 来源标注：与解析正文区分，便于识别「教材未载」内容 */
+.q-explain em{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line,rgba(0,0,0,.14));
+  font-style:normal;font-size:12.2px;line-height:1.7;color:var(--ink-3,var(--muted,#6b7a78))}
 .quiz-bar{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--rule);
@@ -3686,6 +3689,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
     <section id="s10">
       <h2><span class="chap">B</span>自测与解析<span class="en">Self-Assessment</span></h2>
       <p class="deck">18 道单选题，覆盖机制、剂量、监测与急症处理。选择后点击“提交答案”，系统会给出得分并展开解析；也可以逐题展开解析自学。<strong>题目用于复习，不构成诊疗建议。</strong></p>
+      <p class="deck"><strong>来源说明：</strong>本手册依据《精神病学》第 9 版教材第二十四章（治疗学）及各章药物治疗内容编写。其中<strong>部分内容教材未载</strong>——涉及教材出版后上市的新药、具体监测阈值与急救处置细节，依据为药品说明书与现行诊疗指南，已在相应题目解析中标注「教材未载」。剂量、适应症与禁忌症随法规与说明书更新而变化，临床使用请以最新官方资料为准。</p>
 
       <div class="quiz" id="quiz">
         <article class="q" data-answer="B">
@@ -3696,7 +3700,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q1" value="C"><span>C. 加用丁螺环酮 10 mg bid</span></label>
             <label class="q-opt"><input type="radio" name="q1" value="D"><span>D. 立即停用舍曲林，观察 2 周</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>安非他酮为 NDRI，不作用于 5-HT 转运体，性功能障碍发生率低，是 SSRI 相关性问题最常用的替换策略。换药前应排除抑郁复发、内分泌疾病与其他药物因素；不宜骤停舍曲林。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>安非他酮为 NDRI，不作用于 5-HT 转运体，性功能障碍发生率低，是 SSRI 相关性问题最常用的替换策略。换药前应排除抑郁复发、内分泌疾病与其他药物因素；不宜骤停舍曲林。<br><em>来源：教材述米氮平「少有性功能障碍」、安非他酮为 NE/DA 双重再摄取抑制剂；「SSRI 相关性问题最常用替换策略」属临床共识，教材未直接表述。</em></p></details>
         </article>
 
         <article class="q" data-answer="C">
@@ -3707,7 +3711,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q2" value="C"><span>C. 氯氮平相关心肌炎</span></label>
             <label class="q-opt"><input type="radio" name="q2" value="D"><span>D. 5-HT 综合征</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>氯氮平相关心肌炎多发生在启动后前 8 周，典型表现为发热、心动过速、胸痛/呼吸困难，伴肌钙蛋白与 CRP 升高。应立即停药、心内科评估并监测心功能；ANC 正常可排除粒细胞缺乏。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>氯氮平相关心肌炎多发生在启动后前 8 周，典型表现为发热、心动过速、胸痛/呼吸困难，伴肌钙蛋白与 CRP 升高。应立即停药、心内科评估并监测心功能；ANC 正常可排除粒细胞缺乏。<br><em>来源：教材未载「氯氮平相关心肌炎」，心肌炎表现与肌钙蛋白/CRP 监测依据药品说明书与现行指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="A">
@@ -3729,7 +3733,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q4" value="C"><span>C. 镇静与跌倒</span></label>
             <label class="q-opt"><input type="radio" name="q4" value="D"><span>D. 心电图 QT 延长</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>丙戊酸是育龄女性相对禁忌：神经管缺陷风险约 1%–2%，并可增加神经发育障碍风险。处方前应确认妊娠状态、讨论有效避孕，并在无替代方案时才考虑使用。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>丙戊酸是育龄女性相对禁忌：神经管缺陷风险约 1%–2%，并可增加神经发育障碍风险。处方前应确认妊娠状态、讨论有效避孕，并在无替代方案时才考虑使用。<br><em>来源：教材述丙戊酸盐增加胎儿孤独症谱系障碍风险、宫内暴露与认知功能降低相关且不再推荐使用；「神经管缺陷风险约 1%–2%」的具体数值教材未给，依据说明书与指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="A">
@@ -3740,7 +3744,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q5" value="C"><span>C. 50 mg qd</span></label>
             <label class="q-opt"><input type="radio" name="q5" value="D"><span>D. 100 mg qd</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>丙戊酸抑制拉莫三嗪代谢，使其浓度约翻倍，起始剂量应减半（12.5 mg qd 或隔日），并按 2 周间隔缓慢滴定，以降低 SJS/TEN 风险。单药起始为 25 mg qd，合用酶诱导剂则为 50 mg qd。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>丙戊酸抑制拉莫三嗪代谢，使其浓度约翻倍，起始剂量应减半（12.5 mg qd 或隔日），并按 2 周间隔缓慢滴定，以降低 SJS/TEN 风险。单药起始为 25 mg qd，合用酶诱导剂则为 50 mg qd。<br><em>来源：教材仅述「合用丙戊酸盐或加药过快时药疹风险增加」，未给出 12.5 mg 起始剂量与浓度翻倍的具体数值；此部分依据药品说明书，用药前请核对最新说明书。</em></p></details>
         </article>
 
         <article class="q" data-answer="D">
@@ -3751,7 +3755,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q6" value="C"><span>C. 2 周</span></label>
             <label class="q-opt"><input type="radio" name="q6" value="D"><span>D. 5 周</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>氟西汀及其活性代谢物去甲氟西汀半衰期长，停药后 5 周内仍可能与 MAOI 发生 5-HT 综合征。其他 SSRI/SNRI 与 MAOI 互换通常清洗 2 周。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>氟西汀及其活性代谢物去甲氟西汀半衰期长，停药后 5 周内仍可能与 MAOI 发生 5-HT 综合征。其他 SSRI/SNRI 与 MAOI 互换通常清洗 2 周。<br><em>来源：教材仅述应避免与 MAOIs 合用，未给出「5 周」清洗期；此数值依据说明书与指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="A">
@@ -3762,7 +3766,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q7" value="C"><span>C. 增加唑吡坦至 10 mg 每晚</span></label>
             <label class="q-opt"><input type="radio" name="q7" value="D"><span>D. 加用喹硫平 25 mg qn 助眠</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>CBT-I 是慢性失眠的一线治疗，疗效持久且无跌倒风险。老年人应避免 BZD/Z 药长期使用；必须用药时选择最低剂量并短期使用。喹硫平不推荐作为老年失眠的常规选择。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>CBT-I 是慢性失眠的一线治疗，疗效持久且无跌倒风险。老年人应避免 BZD/Z 药长期使用；必须用药时选择最低剂量并短期使用。喹硫平不推荐作为老年失眠的常规选择。<br><em>来源：教材未载「CBT-I」及慢性失眠一线治疗推荐，此部分依据现行睡眠障碍诊疗指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="B">
@@ -3784,7 +3788,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q9" value="C"><span>C. 基线、4、8、12 周，此后每 3–6 个月</span></label>
             <label class="q-opt"><input type="radio" name="q9" value="D"><span>D. 出现明显体重增加后再查</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>抗精神病药相关体重增加与胰岛素抵抗在起病前 3 个月最快。应基线、4 周、8 周、12 周监测体重/BMI、腰围、血压、空腹血糖或 HbA1c、血脂，此后每 3–6 个月复查。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>抗精神病药相关体重增加与胰岛素抵抗在起病前 3 个月最快。应基线、4 周、8 周、12 周监测体重/BMI、腰围、血压、空腹血糖或 HbA1c、血脂，此后每 3–6 个月复查。<br><em>来源：教材仅述抗精神病药的代谢与内分泌不良反应机制，未给出基线/4 周/8 周/12 周监测节点；此部分依据现行指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="B">
@@ -3795,7 +3799,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q10" value="C"><span>C. 丹曲洛林</span></label>
             <label class="q-opt"><input type="radio" name="q10" value="D"><span>D. 纳洛酮</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>TCA 过量通过钠通道阻滞导致 QRS 增宽与室性心律失常。碳酸氢钠可提供钠负荷并碱化血液，是 QRS &gt;100 ms 或血流动力学不稳定时的首选。氟马西尼可能诱发癫痫，禁用。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>TCA 过量通过钠通道阻滞导致 QRS 增宽与室性心律失常。碳酸氢钠可提供钠负荷并碱化血液，是 QRS &gt;100 ms 或血流动力学不稳定时的首选。氟马西尼可能诱发癫痫，禁用。<br><em>来源：教材未载「碳酸氢钠」，TCA 过量的钠通道阻滞机制与碳酸氢钠一线地位依据中毒学共识与现行指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="A">
@@ -3828,7 +3832,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q13" value="C"><span>C. 氟哌啶醇</span></label>
             <label class="q-opt"><input type="radio" name="q13" value="D"><span>D. 普萘洛尔</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>酒精戒断癫痫与震颤谵妄的首选是苯二氮䓬类（地西泮、劳拉西泮），并按 CIWA-Ar 症状驱动给药。同时补充硫胺素（先于或与葡萄糖同时）、纠正电解质；氟哌啶醇不能替代 BZD。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>酒精戒断癫痫与震颤谵妄的首选是苯二氮䓬类（地西泮、劳拉西泮），并按 CIWA-Ar 症状驱动给药。同时补充硫胺素（先于或与葡萄糖同时）、纠正电解质；氟哌啶醇不能替代 BZD。<br><em>来源：教材述酒精性幻觉妄想用抗精神病药并与 BZD 联用；「CIWA-Ar 症状驱动给药」与「先补硫胺素」教材未载，依据现行指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="D">
@@ -3839,7 +3843,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q14" value="C"><span>C. 便秘</span></label>
             <label class="q-opt"><input type="radio" name="q14" value="D"><span>D. 心动过缓与晕厥</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>胆碱酯酶抑制剂可增强迷走神经张力，导致心动过缓、房室传导阻滞与晕厥，合用 β 阻滞剂、地高辛或非二氢吡啶类钙拮抗剂时风险更高。启动前应查心率与心电图。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>胆碱酯酶抑制剂可增强迷走神经张力，导致心动过缓、房室传导阻滞与晕厥，合用 β 阻滞剂、地高辛或非二氢吡啶类钙拮抗剂时风险更高。启动前应查心率与心电图。<br><em>来源：教材仅述多奈哌齐为胆碱酯酶抑制剂，未载心动过缓、房室传导阻滞与晕厥风险；此部分依据药品说明书。</em></p></details>
         </article>
 
         <article class="q" data-answer="A">
@@ -3850,7 +3854,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q15" value="C"><span>C. 仅询问家族史</span></label>
             <label class="q-opt"><input type="radio" name="q15" value="D"><span>D. 无需影像学检查，直接输注</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>抗 Aβ 单抗仅适用于确认 Aβ 病理的早期 AD（MCI 或轻度痴呆）。启动前需基线 MRI 识别微出血/CAA，检测 APOE ε4（纯合子 ARIA 风险更高），并评估抗凝、抗血小板与近期卒中史。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：A。</strong>抗 Aβ 单抗仅适用于确认 Aβ 病理的早期 AD（MCI 或轻度痴呆）。启动前需基线 MRI 识别微出血/CAA，检测 APOE ε4（纯合子 ARIA 风险更高），并评估抗凝、抗血小板与近期卒中史。<br><em>来源：教材未载抗 Aβ 单抗（属教材出版后上市新药），适应证、ARIA 风险与启动前评估依据现行指南与说明书。</em></p></details>
         </article>
 
         <article class="q" data-answer="C">
@@ -3861,7 +3865,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q16" value="C"><span>C. 癫痫史或神经性贪食/厌食症</span></label>
             <label class="q-opt"><input type="radio" name="q16" value="D"><span>D. 失眠</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>安非他酮降低癫痫阈值，禁用于癫痫史、神经性贪食/厌食症及突然停用酒精或苯二氮䓬者。与 SSRI 联用初期也可能增加癫痫与激越风险，需缓慢滴定。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：C。</strong>安非他酮降低癫痫阈值，禁用于癫痫史、神经性贪食/厌食症及突然停用酒精或苯二氮䓬者。与 SSRI 联用初期也可能增加癫痫与激越风险，需缓慢滴定。<br><em>来源：教材述安非他酮为大剂量使用后诱发癫痫；具体禁忌清单（癫痫史、神经性贪食/厌食症、突然停用酒精或 BZD）教材未列全，依据说明书。</em></p></details>
         </article>
 
         <article class="q" data-answer="B">
@@ -3872,7 +3876,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q17" value="C"><span>C. 永久禁用氯氮平</span></label>
             <label class="q-opt"><input type="radio" name="q17" value="D"><span>D. 加用 G-CSF 后继续原剂量</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>ANC &lt;1.5×10⁹/L 应暂停并密切复查，排除感染与合并用药；ANC &lt;1.0×10⁹/L 则属于永久停用氯氮平的指征。是否重启需根据复查趋势、感染风险与精神科获益综合判断。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：B。</strong>ANC &lt;1.5×10⁹/L 应暂停并密切复查，排除感染与合并用药；ANC &lt;1.0×10⁹/L 则属于永久停用氯氮平的指征。是否重启需根据复查趋势、感染风险与精神科获益综合判断。<br><em>来源：教材仅述氯氮平粒细胞缺乏约 1%，未给出 ANC 1.5/1.0×10⁹/L 阈值与停药规则；此部分依据药品说明书与现行指南。</em></p></details>
         </article>
 
         <article class="q" data-answer="D">
@@ -3883,7 +3887,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
             <label class="q-opt"><input type="radio" name="q18" value="C"><span>C. 2 小时</span></label>
             <label class="q-opt"><input type="radio" name="q18" value="D"><span>D. 3 小时</span></label>
           </div>
-          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>奥氮平双羟萘酸酯注射后需在具备监护条件的场所观察至少 3 小时。PDSS 表现为镇静、意识模糊、言语含糊、步态不稳，多在注射后 1–3 小时内出现；一旦发生应监护生命体征并对症处理。</p></details>
+          <details class="q-explain"><summary>查看解析</summary><p><strong>答案：D。</strong>奥氮平双羟萘酸酯注射后需在具备监护条件的场所观察至少 3 小时。PDSS 表现为镇静、意识模糊、言语含糊、步态不稳，多在注射后 1–3 小时内出现；一旦发生应监护生命体征并对症处理。<br><em>来源：教材未载「PDSS」与注射后谵妄/镇静综合征，此部分依据药品说明书。</em></p></details>
         </article>
 
         <div class="quiz-bar">

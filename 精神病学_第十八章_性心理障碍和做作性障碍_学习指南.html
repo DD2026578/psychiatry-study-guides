@@ -846,6 +846,11 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 题面边界提示：解析已声明「教材未给」的题目 */
+.brief .tb-note{display:block;margin-top:6px;font-style:normal;font-size:.78rem;line-height:1.6;
+  color:var(--muted);opacity:.9}
+.brief .tb-note::before{content:"※ ";color:var(--primary,currentColor)}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -3207,7 +3212,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 5 题</span><span class="qtype">多选题</span><span class="diff">中</span></div>
-    <p class="brief">教材所述性心理障碍的主要治疗方法包括哪些？</p>
+    <p class="brief">教材所述性心理障碍的主要治疗方法包括哪些？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <div class="opts">
       <div class="opt"><span class="l">A.</span>生物学治疗</div>
       <div class="opt"><span class="l">B.</span>心理治疗</div>
@@ -3219,7 +3224,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 6 题</span><span class="qtype">多选题</span><span class="diff">难</span></div>
-    <p class="brief">下列哪些障碍的诊断条目中，教材明确"特定地排除"各方已同意基础上的相应行为？</p>
+    <p class="brief">下列哪些障碍的诊断条目中，教材明确"特定地排除"各方已同意基础上的相应行为？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <div class="opts">
       <div class="opt"><span class="l">A.</span>露阴障碍</div>
       <div class="opt"><span class="l">B.</span>窥视障碍</div>
@@ -3273,7 +3278,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 12 题</span><span class="qtype">简答题</span><span class="diff">难</span></div>
-    <p class="brief">简述性心理障碍的鉴别诊断要点（教材所述）。</p>
+    <p class="brief">简述性心理障碍的鉴别诊断要点（教材所述）。<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>参考答案：</strong>
       <ol>
@@ -3288,7 +3293,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 13 题</span><span class="qtype">案例分析题</span><span class="diff">难</span></div>
-    <p class="brief">【模拟情境，依据教材知识点构建，不是教材原案例】一对夫妻在性活动中偶尔出现挤压、撕咬，双方均接受，事后无痛苦，也未因此影响正常性生活。丈夫担心自己"是不是性施虐障碍"，前来咨询。请回答：①能否诊断性施虐障碍或性受虐障碍？②依据是什么？③还应评估哪些内容？</p>
+    <p class="brief">【模拟情境，依据教材知识点构建，不是教材原案例】一对夫妻在性活动中偶尔出现挤压、撕咬，双方均接受，事后无痛苦，也未因此影响正常性生活。丈夫担心自己"是不是性施虐障碍"，前来咨询。请回答：①能否诊断性施虐障碍或性受虐障碍？②依据是什么？③还应评估哪些内容？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>①不能诊断。</strong><br>
       <strong>②依据：</strong>教材原文——"夫妻之间在性活动中挤压、撕咬或给对方施以一定的痛苦，<strong>偶尔为之</strong>，大多没有'攻击'本意，主要作为一种调情的方式，不能诊断为性施虐障碍和性受虐障碍。" 本例符合"偶尔为之""作为调情方式"，且不构成达到性满足的惯用和偏爱方式。<br>
@@ -3665,7 +3670,9 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       if (!opts.length) { return; }
 
       /* 正确答案先记入内存：预标 correct 优先（记录后立即移除，消除剧透），
-         否则从解析文本「答案：X / 答案 X」提取（不改动任何文字） */
+         否则只从解析区的答案标签 <strong>答案：X</strong> 提取并去重。
+         不再扫描整段解析正文——正文常以「D 错：…」「A、B、C、D 均为…」
+         「D2 四通路…」等开头，会把无关字母吞进答案集。 */
       var ansKeys = [];
       var preset = opts.filter(function (o) { return o.classList.contains('correct'); });
       preset.forEach(function (o) { o.classList.remove('correct'); });
@@ -3673,10 +3680,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         ansKeys = preset.map(keyOf);
       } else {
         var dt = q.querySelector('details');
-        var txt = dt ? dt.textContent : '';
+        var ansTag = dt ? (dt.querySelector('.dbody > strong') || dt.querySelector('strong')) : null;
+        var txt = ansTag ? ansTag.textContent : '';
         var m = txt.match(/答案\s*[:：]?\s*([A-Za-z](?:[\s、,，·和及]*[A-Za-z])*)/);
         if (m) {
-          ansKeys = m[1].match(/[A-Za-z]/g) || [];
+          ansKeys = (m[1].match(/[A-Za-z]/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
         } else {
           var m2 = txt.match(/答案\s*[:：]?\s*(正确|错误)/);
           if (m2) { ansKeys = [m2[1]]; }

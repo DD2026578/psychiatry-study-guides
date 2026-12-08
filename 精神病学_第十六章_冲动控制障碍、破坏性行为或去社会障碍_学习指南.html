@@ -846,6 +846,11 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 题面边界提示：解析已声明「教材未给」的题目 */
+.brief .tb-note{display:block;margin-top:6px;font-style:normal;font-size:.78rem;line-height:1.6;
+  color:var(--muted);opacity:.9}
+.brief .tb-note::before{content:"※ ";color:var(--primary,currentColor)}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -3358,7 +3363,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 6 题</span><span class="qtype">多选题</span><span class="diff">难</span></div>
-    <p class="brief">关于间歇性暴怒障碍，下列哪些说法符合教材？</p>
+    <p class="brief">关于间歇性暴怒障碍，下列哪些说法符合教材？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <div class="opts">
       <div class="opt"><span class="l">A.</span>美国人群终生患病率高达 7%，年患病率约 2.7%（狭义）</div>
       <div class="opt"><span class="l">B.</span>攻击行为暴发持续时间通常少于 30 分钟</div>
@@ -3432,7 +3437,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 14 题</span><span class="qtype">案例分析题</span><span class="diff">难</span></div>
-    <p class="brief">15 岁男生，近 8 个月几乎每天因小事与父母争吵、顶撞老师；受批评时总强调客观、责怪同学；常发脾气、摔门，但无偷窃、攻击他人、破坏他人财物、逃学或离家出走。学习成绩中等，老师反映其上课能坐住，完成作业无明显困难，也无持续一整天的易激惹或愤怒。请回答：最可能诊断、主要鉴别、处理原则。</p>
+    <p class="brief">15 岁男生，近 8 个月几乎每天因小事与父母争吵、顶撞老师；受批评时总强调客观、责怪同学；常发脾气、摔门，但无偷窃、攻击他人、破坏他人财物、逃学或离家出走。学习成绩中等，老师反映其上课能坐住，完成作业无明显困难，也无持续一整天的易激惹或愤怒。请回答：最可能诊断、主要鉴别、处理原则。<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>1. 最可能诊断：</strong>对立违抗障碍（ODD）。依据：持续 8 个月（超过 6 个月）的对抗、争辩、易激惹与责怪他人；有明显情绪失调；<strong>没有任何侵权或严重违规行为</strong>；功能受影响但未达到 CD 的程度。<br>
       <strong>2. 主要鉴别：</strong><br>
@@ -3804,7 +3809,9 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       if (!opts.length) { return; }
 
       /* 正确答案先记入内存：预标 correct 优先（记录后立即移除，消除剧透），
-         否则从解析文本「答案：X / 答案 X」提取（不改动任何文字） */
+         否则只从解析区的答案标签 <strong>答案：X</strong> 提取并去重。
+         不再扫描整段解析正文——正文常以「D 错：…」「A、B、C、D 均为…」
+         「D2 四通路…」等开头，会把无关字母吞进答案集。 */
       var ansKeys = [];
       var preset = opts.filter(function (o) { return o.classList.contains('correct'); });
       preset.forEach(function (o) { o.classList.remove('correct'); });
@@ -3812,10 +3819,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         ansKeys = preset.map(keyOf);
       } else {
         var dt = q.querySelector('details');
-        var txt = dt ? dt.textContent : '';
+        var ansTag = dt ? (dt.querySelector('.dbody > strong') || dt.querySelector('strong')) : null;
+        var txt = ansTag ? ansTag.textContent : '';
         var m = txt.match(/答案\s*[:：]?\s*([A-Za-z](?:[\s、,，·和及]*[A-Za-z])*)/);
         if (m) {
-          ansKeys = m[1].match(/[A-Za-z]/g) || [];
+          ansKeys = (m[1].match(/[A-Za-z]/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
         } else {
           var m2 = txt.match(/答案\s*[:：]?\s*(正确|错误)/);
           if (m2) { ansKeys = [m2[1]]; }

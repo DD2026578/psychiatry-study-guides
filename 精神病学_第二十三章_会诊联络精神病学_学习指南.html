@@ -846,6 +846,11 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 题面边界提示：解析已声明「教材未给」的题目 */
+.brief .tb-note{display:block;margin-top:6px;font-style:normal;font-size:.78rem;line-height:1.6;
+  color:var(--muted);opacity:.9}
+.brief .tb-note::before{content:"※ ";color:var(--primary,currentColor)}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -2162,7 +2167,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 14 题</span><span class="qtype">案例分析题</span><span class="diff">难</span></div>
-    <p class="brief">某老年患者因躯体疾病住院，夜间出现烦躁、拉扯输液管、不认识陪护家属，白天又相对安静。家属认为“只是闹脾气”，请求会诊目的是“协助控制精神症状”。请分析：最需要优先考虑什么问题？会诊时应重点检查什么？处理原则是什么？</p>
+    <p class="brief">某老年患者因躯体疾病住院，夜间出现烦躁、拉扯输液管、不认识陪护家属，白天又相对安静。家属认为“只是闹脾气”，请求会诊目的是“协助控制精神症状”。请分析：最需要优先考虑什么问题？会诊时应重点检查什么？处理原则是什么？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>参考答案：</strong><br>
       <strong>1. 优先考虑谵妄。</strong>依据：夜间出现的行为紊乱、对陪护家属的定向障碍，以及“白天相对安静”所提示的<strong>一日内波动</strong>；教材定义的核心是注意障碍与意识障碍，短时间内产生、一天内波动，可伴记忆障碍、定向力障碍、行为紊乱、激越或退缩、睡眠-觉醒周期改变。<br>
@@ -2529,7 +2534,9 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       if (!opts.length) { return; }
 
       /* 正确答案先记入内存：预标 correct 优先（记录后立即移除，消除剧透），
-         否则从解析文本「答案：X / 答案 X」提取（不改动任何文字） */
+         否则只从解析区的答案标签 <strong>答案：X</strong> 提取并去重。
+         不再扫描整段解析正文——正文常以「D 错：…」「A、B、C、D 均为…」
+         「D2 四通路…」等开头，会把无关字母吞进答案集。 */
       var ansKeys = [];
       var preset = opts.filter(function (o) { return o.classList.contains('correct'); });
       preset.forEach(function (o) { o.classList.remove('correct'); });
@@ -2537,10 +2544,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         ansKeys = preset.map(keyOf);
       } else {
         var dt = q.querySelector('details');
-        var txt = dt ? dt.textContent : '';
+        var ansTag = dt ? (dt.querySelector('.dbody > strong') || dt.querySelector('strong')) : null;
+        var txt = ansTag ? ansTag.textContent : '';
         var m = txt.match(/答案\s*[:：]?\s*([A-Za-z](?:[\s、,，·和及]*[A-Za-z])*)/);
         if (m) {
-          ansKeys = m[1].match(/[A-Za-z]/g) || [];
+          ansKeys = (m[1].match(/[A-Za-z]/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
         } else {
           var m2 = txt.match(/答案\s*[:：]?\s*(正确|错误)/);
           if (m2) { ansKeys = [m2[1]]; }

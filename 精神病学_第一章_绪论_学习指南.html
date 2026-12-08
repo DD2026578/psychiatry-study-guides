@@ -846,6 +846,11 @@ html[data-psyx-theme="dark"] :is(.idx,.lab,span.idx,span.lab){background:#0369a1
 html[data-psyx-theme="dark"] :is(.qno,span.qno){background:#9d174d!important;color:#fce7f3!important}
 html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#e0f2fe!important;border-color:#0369a1!important}
 
+
+/* 题面边界提示：解析已声明「教材未给」的题目 */
+.brief .tb-note{display:block;margin-top:6px;font-style:normal;font-size:.78rem;line-height:1.6;
+  color:var(--muted);opacity:.9}
+.brief .tb-note::before{content:"※ ";color:var(--primary,currentColor)}
 </style>
 <!-- PSYX:CSS:END -->
 </head>
@@ -2572,13 +2577,21 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 7 题</span><span class="qtype">判断题</span><span class="diff">易</span></div>
     <p class="brief">判断：精神健康与精神障碍是对立的两极，一个人要么精神健康，要么患精神障碍。</p>
-    <details><summary>查看答案与解析</summary><div class="dbody"><strong>答案：错误</strong><br>教材明确："精神（心理）健康与精神障碍并非对立的两极，而是一个连续谱。"连续谱意味着二者之间存在渐变过渡，不能用二分法判断。</div></details>
+    <div class="opts">
+      <div class="opt"><span class="l">A.</span>正确</div>
+      <div class="opt"><span class="l">B.</span>错误</div>
+    </div>
+    <details><summary>查看答案与解析</summary><div class="dbody"><strong>答案：B（错误）</strong><br>教材明确："精神（心理）健康与精神障碍并非对立的两极，而是一个连续谱。"连续谱意味着二者之间存在渐变过渡，不能用二分法判断。</div></details>
   </div>
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 8 题</span><span class="qtype">判断题</span><span class="diff">中</span></div>
     <p class="brief">判断：精神分裂症同卵双生子同病率不到 50%，说明即使遗传度较高，环境因素仍在发病中起重要作用。</p>
-    <details><summary>查看答案与解析</summary><div class="dbody"><strong>答案：正确</strong><br>教材原文：精神分裂症同卵双生子同病率不到 50%，即具有相同基因的双生子一方患病时，另一方患病的可能性尚不足 50%。教材紧接着强调："即使有较高的遗传度，环境因素（社会心理、营养、健康保健等）在疾病的发生、发展、严重程度、表现特点、病程及预后等方面仍起着非常重要的作用。"</div></details>
+    <div class="opts">
+      <div class="opt"><span class="l">A.</span>正确</div>
+      <div class="opt"><span class="l">B.</span>错误</div>
+    </div>
+    <details><summary>查看答案与解析</summary><div class="dbody"><strong>答案：A（正确）</strong><br>教材原文：精神分裂症同卵双生子同病率不到 50%，即具有相同基因的双生子一方患病时，另一方患病的可能性尚不足 50%。教材紧接着强调："即使有较高的遗传度，环境因素（社会心理、营养、健康保健等）在疾病的发生、发展、严重程度、表现特点、病程及预后等方面仍起着非常重要的作用。"</div></details>
   </div>
 
   <div class="quiz-q">
@@ -2601,7 +2614,7 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
 
   <div class="quiz-q">
     <div class="qh"><span class="qno">第 12 题</span><span class="qtype">案例分析题</span><span class="diff">难</span></div>
-    <p class="brief"><strong>【模拟情境，依据教材知识点构建，不是教材原案例】</strong>一位大学生近一学期因学业与家庭压力出现睡眠差、情绪低落、上课难以集中注意，但仍能勉强完成学业。家属说："心理问题不是病，想不开而已，不用去精神科。"请结合本章内容回答：<br>（1）能否据现有信息下"精神障碍"的诊断？为什么？<br>（2）应如何向家属解释"精神健康—精神障碍"的关系？<br>（3）家属的观念与教材所述的哪种变化相违背？</p>
+    <p class="brief"><strong>【模拟情境，依据教材知识点构建，不是教材原案例】</strong>一位大学生近一学期因学业与家庭压力出现睡眠差、情绪低落、上课难以集中注意，但仍能勉强完成学业。家属说："心理问题不是病，想不开而已，不用去精神科。"请结合本章内容回答：<br>（1）能否据现有信息下"精神障碍"的诊断？为什么？<br>（2）应如何向家属解释"精神健康—精神障碍"的关系？<br>（3）家属的观念与教材所述的哪种变化相违背？<i class="tb-note">（教材未给具体数值/流程，本题考教材边界意识）</i></p>
     <details><summary>查看答案与解析</summary><div class="dbody">
       <strong>（1）不能。</strong>教材只给出精神障碍的<strong>定义</strong>，未给出任何诊断标准。按定义需满足：具有诊断意义的精神方面问题＋认知／情绪／行为改变＋痛苦体验和/或功能损害。本情境缺少专业评估，不能下诊断，也不能排除。<span class="note">（本案例不含任何化验或检查数据，正因教材未提供诊断标准，故只作概念辨析。）</span><br>
       <strong>（2）</strong>教材明确：精神健康与精神障碍<strong>并非对立两极，而是一个连续谱</strong>。精神健康是"成功履行精神功能的一种状态"，能开展建设性活动、维持良好人际关系、调整自己以适应环境。因此"想不开"与"患病"之间不是非此即彼，而应看改变是否达到诊断意义、是否造成痛苦或功能损害。<br>
@@ -2988,7 +3001,9 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
       if (!opts.length) { return; }
 
       /* 正确答案先记入内存：预标 correct 优先（记录后立即移除，消除剧透），
-         否则从解析文本「答案：X / 答案 X」提取（不改动任何文字） */
+         否则只从解析区的答案标签 <strong>答案：X</strong> 提取并去重。
+         不再扫描整段解析正文——正文常以「D 错：…」「A、B、C、D 均为…」
+         「D2 四通路…」等开头，会把无关字母吞进答案集。 */
       var ansKeys = [];
       var preset = opts.filter(function (o) { return o.classList.contains('correct'); });
       preset.forEach(function (o) { o.classList.remove('correct'); });
@@ -2996,10 +3011,11 @@ html[data-psyx-theme="dark"] :is(.n,span.n){background:#075985!important;color:#
         ansKeys = preset.map(keyOf);
       } else {
         var dt = q.querySelector('details');
-        var txt = dt ? dt.textContent : '';
+        var ansTag = dt ? (dt.querySelector('.dbody > strong') || dt.querySelector('strong')) : null;
+        var txt = ansTag ? ansTag.textContent : '';
         var m = txt.match(/答案\s*[:：]?\s*([A-Za-z](?:[\s、,，·和及]*[A-Za-z])*)/);
         if (m) {
-          ansKeys = m[1].match(/[A-Za-z]/g) || [];
+          ansKeys = (m[1].match(/[A-Za-z]/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
         } else {
           var m2 = txt.match(/答案\s*[:：]?\s*(正确|错误)/);
           if (m2) { ansKeys = [m2[1]]; }
