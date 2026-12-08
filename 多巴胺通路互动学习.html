@@ -80,7 +80,7 @@
     .section-head p{color:var(--muted);margin:0}
     h3{line-height:1.4}
     .path-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:20px}
-    .detail-main,.detail-side,.card,.synapse-card,.quiz-card,.memory-card{background:linear-gradient(145deg,rgba(20,39,55,.72),rgba(12,26,37,.75));border:1px solid var(--line);border-radius:var(--radius)}
+    .detail-main,.detail-side,.synapse-card,.quiz-card{background:linear-gradient(145deg,rgba(20,39,55,.72),rgba(12,26,37,.75));border:1px solid var(--line);border-radius:var(--radius)}
     .detail-main{padding:30px;border-top:3px solid var(--active,var(--teal))}
     .detail-side{padding:26px;display:grid;gap:12px}
     .route-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-weight:800;font-size:20px;margin:10px 0 20px}
@@ -93,11 +93,6 @@
     .mini-info b{display:block;font-size:13px;color:var(--active,var(--teal));margin-bottom:4px}
     .mini-info span{font-size:14px;color:#c8d7dc}
     .evidence-note{border-left:3px solid var(--gold);padding:12px 16px;margin-top:20px;background:rgba(240,199,104,.055);color:#d7dfda;font-size:14px;border-radius:0 12px 12px 0}
-    .three-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{padding:24px}
-    .card h3{margin:10px 0 8px;font-size:19px}
-    .card p{color:var(--muted);font-size:14px;margin:0}
-    .icon-chip{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:rgba(64,219,197,.08);color:var(--teal);font-weight:900}
     .synapse-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:20px}
     .synapse-card{overflow:hidden}
     .synapse-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
@@ -112,7 +107,7 @@
     .svg-label{fill:#b9cbd3;font-size:12px}.svg-small{fill:#7e98a4;font-size:10px}.svg-strong{fill:#eef7f7;font-size:13px;font-weight:700}
     .target-zone{transition:opacity .25s,filter .25s}
     #synapseSvg[data-step] .target-zone{opacity:.42}
-    #synapseSvg[data-step="0"] .step-synthesis,#synapseSvg[data-step="1"] .step-vesicle,#synapseSvg[data-step="2"] .step-release,#synapseSvg[data-step="3"] .step-receptor,#synapseSvg[data-step="4"] .step-clear{opacity:1;filter:url(#softGlow)}
+    #synapseSvg[data-step="0"] .step-synthesis,#synapseSvg[data-step="1"] .step-vesicle,#synapseSvg[data-step="2"] .step-release,#synapseSvg[data-step="3"] .step-receptor,#synapseSvg[data-step="4"] .step-clear{opacity:1;filter:url(#synGlow)}
     .released{opacity:0;--dx:0px;--dy:110px}
     .playing .released{animation:release 3.8s infinite ease-in}
     .playing .released.r2{animation-delay:.35s}.playing .released.r3{animation-delay:.7s}.playing .released.r4{animation-delay:1.05s}.playing .released.r5{animation-delay:1.4s}.playing .released.r6{animation-delay:1.75s}
@@ -122,10 +117,10 @@
     @keyframes fuse{0%,12%{transform:translateY(0);opacity:1}28%,72%{transform:translateY(43px);opacity:1}82%,100%{transform:translateY(43px);opacity:0}83%{transform:translateY(0);opacity:0}100%{opacity:1}}
     .ca-flow{opacity:0}.playing .ca-flow{animation:caIn 3.8s infinite}
     @keyframes caIn{0%,100%{opacity:0;transform:translateY(-10px)}15%,40%{opacity:1;transform:translateY(8px)}60%{opacity:0}}
-    .dat-arrow{animation:datUp 1.8s infinite ease-in-out}
+    .playing .dat-arrow{animation:datUp 1.8s infinite ease-in-out}
     @keyframes datUp{0%,100%{transform:translateY(7px);opacity:.25}50%{transform:translateY(-7px);opacity:1}}
     .mode-mark{display:none}.mode-blocked .dat-arrow{display:none}.mode-blocked .dat-x,.mode-d2 .d2-x,.mode-partial .partial-mark,.mode-vmat .vmat-x{display:block}
-    .mode-blocked .released{animation-duration:5.8s}.mode-vmat .released{animation-duration:7s}.mode-vmat .vesicle-core{opacity:.15}.mode-vmat .fusion{animation:none}
+    .mode-blocked .released{animation-duration:5.8s}.mode-vmat .released{animation-duration:6.5s}.mode-vmat .released.r2,.mode-vmat .released.r4,.mode-vmat .released.r5,.mode-vmat .released.r6{display:none}.mode-vmat .vesicle-core{opacity:.2}.mode-vmat .fusion{animation-duration:6.5s}
     .mode-d2 .released{animation-duration:4.5s}.mode-partial .released{animation-duration:4.2s}
     .synapse-explain{padding:26px;display:flex;flex-direction:column}
     .step-count{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.14em}
@@ -157,18 +152,10 @@
     .drug-card p{color:var(--muted);font-size:14px;margin:0 0 12px}
     .drug-card .clinical{font-size:13px;color:#d5e0e4;border-top:1px solid var(--line);padding-top:12px;margin:0}
     .warning{margin-top:18px;border:1px solid rgba(255,142,122,.25);background:rgba(255,142,122,.055);border-radius:16px;padding:16px 18px;color:#e5d6d2;font-size:14px}
-    .disease-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-    .disease-tab{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);padding:10px 14px;cursor:pointer}
-    .disease-tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-    .disease-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .disease-story{padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-    .disease-story h3{font-size:28px;margin:0 0 12px}
-    .disease-story p{color:var(--muted)}
     .chain{display:flex;flex-direction:column;gap:8px;margin:20px 0}
     .chain-item{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
     .chain-num{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:rgba(64,219,197,.1);color:var(--teal);font-size:12px;font-weight:800}
     .chain-item span:last-child{font-size:14px}
-    .disease-facts{display:grid;gap:12px}
     .fact{padding:20px 22px;background:rgba(20,39,55,.68);border:1px solid var(--line);border-radius:18px}
     .fact b{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}.fact span{color:#c7d6db;font-size:14px}
     .blockade-map{margin-top:20px;overflow:auto;border:1px solid var(--line);border-radius:18px}
@@ -183,11 +170,11 @@
     .memory-line:last-child{border-bottom:0}
     .memory-char{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--c);color:#071019;font-weight:900;font-size:20px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent)}
     .memory-line b{display:block}.memory-line small{color:var(--muted)}
-    .flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .flip{min-height:175px;perspective:900px;border:0;background:transparent;padding:0;cursor:pointer;text-align:left}
-    .flip-inner{position:relative;width:100%;height:100%;min-height:175px;transition:transform .55s;transform-style:preserve-3d}
+    .flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+    .flip{min-height:175px;perspective:900px;border:0;background:transparent;padding:0;cursor:pointer;text-align:left;display:grid}
+    .flip-inner{position:relative;display:grid;width:100%;height:100%;min-height:175px;transition:transform .55s;transform-style:preserve-3d}
     .flip.flipped .flip-inner{transform:rotateY(180deg)}
-    .flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel)}
+    .flip-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--panel)}
     .flip-back{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 9%,var(--panel))}
     .flip-face b{font-size:19px}.flip-face small{color:var(--muted)}.flip-face span{font-size:14px}
     .quiz-shell{display:grid;grid-template-columns:.65fr 1.35fr;gap:20px}
@@ -210,12 +197,11 @@
     .refs{padding:60px 0 40px}
     .refs details{border:1px solid var(--line);border-radius:18px;background:rgba(16,31,44,.6);padding:18px 22px}
     .refs summary{cursor:pointer;font-weight:800}
-    .refs ol{color:var(--muted);font-size:13px;padding-left:22px}.refs li{margin:9px 0}.refs a{color:#b8d8dc;text-underline-offset:3px}
+    .refs ol{color:var(--muted);font-size:13px;padding-left:22px}.refs li{margin:9px 0;transition:background .3s}.refs li.ref-hit{background:rgba(64,219,197,.12);border-radius:8px;padding:4px 8px;color:var(--ink)}.refs a{color:#b8d8dc;text-underline-offset:3px}
     footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:12px}
     .footer-inner{display:flex;justify-content:space-between;gap:20px}
     .ref-inline{font-size:11px;color:var(--teal);text-decoration:none;vertical-align:super;margin-left:2px}
     .muted{color:var(--muted)}
-    .mobile-only{display:none}
     @media(max-width:1000px){
       .hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding-top:25px}.hero .lead{max-width:760px}
       .synapse-layout,.memory-layout,.quiz-shell{grid-template-columns:1fr}.process-grid{grid-template-columns:repeat(3,1fr)}
@@ -225,14 +211,14 @@
       .wrap{padding:0 16px}.nav{padding:9px 16px;gap:10px}.brand span:last-child{display:none}
       section{padding-top:62px}.hero{padding-top:35px;gap:24px}h1{font-size:43px}.lead{font-size:16px}
       .brain-toolbar{align-items:flex-start}.brain-toolbar small{max-width:190px}#brainSvg{min-height:0}
-      .path-buttons{grid-template-columns:1fr 1fr}.path-detail,.disease-panel,.receptor-grid{grid-template-columns:1fr}
-      .three-cards,.drug-grid{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}.process-btn{min-height:108px}
+      .path-buttons{grid-template-columns:1fr 1fr}.path-detail,.receptor-grid{grid-template-columns:1fr}
+      .drug-grid{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}.process-btn{min-height:108px}
       .synapse-top{align-items:flex-start;flex-direction:column}.flip-grid{grid-template-columns:1fr 1fr}.footer-inner{flex-direction:column}
-      .quiz-card,.disease-story,.mnemonic{padding:22px}.desktop-only{display:none}.mobile-only{display:inline}
+      .quiz-card,.mnemonic{padding:22px}
     }
     @media(max-width:430px){.flip-grid{grid-template-columns:1fr}.path-buttons{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.pulse{display:none}}
-    @media print{.topbar,.hero-actions,.brain-toolbar,.path-buttons,.synapse-top,.quiz-shell,.disease-tabs,.flip-grid{display:none}.hero,section{min-height:0;padding:20px 0}.wrap{max-width:none}.brain-card,.card,.detail-main,.detail-side,.drug-card{box-shadow:none;break-inside:avoid}body{background:#fff;color:#111}.muted,.lead,.section-head p,.card p,.drug-card p{color:#444}}
+    @media print{.topbar,.hero-actions,.brain-toolbar,.path-buttons,.synapse-top,.quiz-shell,.flip-grid,.circuit-top,.filter-row,.case-list,.timeline,.occ-slider,.occ-drugs,.case-nav{display:none}.hero,section{min-height:0;padding:18px 0}.wrap{max-width:none}.brain-card,.detail-main,.detail-side,.drug-card,.circuit-card,.occ-panel,.tl-detail,.dz-detail,.case-card,.synapse-card,.mnemonic,.fact,.mini-info,.evidence-note,.warning,.tl-block,.case-scenario,.case-logic div,.case-lesson,table{background:#fff!important;color:#111!important;box-shadow:none;border-color:#ccc!important;break-inside:avoid}.gradient-text{background:none!important;color:#111!important;-webkit-text-fill-color:#111!important}body{background:#fff;color:#111}body:before{display:none}.muted,.lead,.section-head p,.drug-card p,.drug-card .clinical,.mini-info span,.fact span,.tl-block span,.dz-detail p,.case-logic div,.case-lesson,.evidence-note,.warning,.occ-note,.occ-bar b,.occ-bar b em,td,th,.refs ol,.refs a{color:#222!important}.circuit-layout,.occ-layout,.case-shell,.dz-detail,.tl-detail,.compare-grid{grid-template-columns:1fr}}
 
     /* ===== 深化模块：基底节环路 ===== */
     .circuit-layout{display:grid;grid-template-columns:1.16fr .84fr;gap:20px}
@@ -260,7 +246,7 @@
     .circuit-side p{color:var(--muted);margin:0;font-size:14px}
     .output-box{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:16px}
     .output-box b{display:block;font-size:13px;color:var(--gold);margin-bottom:9px}
-    .output-track{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#3d6a8f,#2b4a5e 46%,#7a5f2e 54%,#c98b3a);overflow:hidden}
+    .output-track{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#3d6a8f,#2b4a5e 46%,#7a5f2e 54%,#c98b3a)}
     .output-knob{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transform:translateX(-50%);transition:left .5s cubic-bezier(.4,1.4,.5,1);box-shadow:0 0 16px rgba(255,255,255,.35)}
     .output-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
     .output-verdict{font-size:15px;font-weight:800;margin-top:10px}
@@ -274,8 +260,8 @@
     .occ-value{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.04em}
     .occ-value small{font-size:15px;color:var(--muted);font-weight:600;margin-left:4px}
     .occ-slider{width:100%;margin:18px 0 6px;accent-color:var(--teal);height:22px}
-    .occ-bands{display:flex;height:36px;border-radius:9px;overflow:hidden;border:1px solid var(--line);font-size:10px}
-    .occ-bands span{display:grid;place-items:center;color:#0a1620;font-weight:800;text-align:center;line-height:1.2;padding:0 3px}
+    .occ-bands{display:flex;min-height:36px;border-radius:9px;overflow:hidden;border:1px solid var(--line);font-size:10px}
+    .occ-bands span{display:grid;place-items:center;color:#0a1620;font-weight:800;text-align:center;line-height:1.25;padding:4px 3px}
     .occ-bars{display:grid;gap:13px;margin-top:20px}
     .occ-bar b{display:flex;justify-content:space-between;font-size:13px;color:#d6e3e7;margin-bottom:6px;font-weight:700}
     .occ-bar b em{font-style:normal;color:var(--muted);font-weight:600}
@@ -325,7 +311,7 @@
     .dir-low{background:rgba(103,183,255,.16);color:#a6d4ff}
     .dir-high{background:rgba(255,113,139,.16);color:#ffb0be}
     .dir-mix{background:rgba(240,199,104,.16);color:#f5dc9c}
-    .dir-drug{background:rgba(163,139,255,.18);color:#c9b8ff}
+    .dir-endo{background:rgba(163,139,255,.18);color:#c9b8ff}
     .dz-detail{padding:28px;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-bottom:20px}
     .dz-detail h3{font-size:26px;margin:0 0 10px}
     .dz-detail p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
@@ -343,7 +329,8 @@
     .case-item{border:1px solid var(--line);background:rgba(16,31,44,.7);border-radius:15px;padding:13px 15px;cursor:pointer;text-align:left;color:var(--muted);transition:.2s;display:flex;gap:11px;align-items:flex-start}
     .case-item:hover{border-color:rgba(163,139,255,.5)}
     .case-item.active{border-color:var(--violet);background:rgba(163,139,255,.09);color:var(--ink)}
-    .case-item.done .case-num{background:var(--ok);color:#06221e}
+    .case-item.done-ok .case-num{background:var(--ok);color:#06221e}
+    .case-item.done-bad .case-num{background:var(--danger);color:#1f0b08}
     .case-num{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(163,139,255,.14);color:var(--violet);font-size:12px;font-weight:900}
     .case-item b{display:block;font-size:14px;color:var(--ink);line-height:1.4}
     .case-item small{font-size:11.5px;line-height:1.5}
@@ -382,7 +369,6 @@
       .occ-drug b{min-width:0}.filter-count{margin-left:0;width:100%}
     }
     @media(max-width:430px){.timeline{grid-template-columns:1fr}.occ-bands{font-size:9px}}
-    @media print{.circuit-top,.filter-row,.case-list,.timeline,.occ-slider,.occ-drugs{display:none}.circuit-layout,.occ-layout,.case-shell,.dz-detail{grid-template-columns:1fr}}
     /* back home */
     .navlinks .back-home{white-space:nowrap;font-weight:600}
   </style>
@@ -404,9 +390,9 @@
     <div class="hero-copy">
       <span class="eyebrow">PSYCHIATRY · DOPAMINE</span>
       <h1>不是“快乐分子”<br><span class="gradient-text">是四张功能地图</span></h1>
-      <p class="lead">从解剖到症状，再到床边决策。这一版把“机制展示”升级为<strong>临床推理训练</strong>：18 种疾病对照、8 个可交互病例、D2 占据率天平与药源性运动障碍时间轴。</p>
+      <p class="lead">从解剖到症状，再到床边决策。整合 18 种疾病对照、8 个可交互临床病例、D2 占据率天平与药源性运动障碍时间轴，把神经药理机制转化为可落地的临床推理。</p>
       <div class="formula" aria-label="学习公式"><span>投射位置</span><b>×</b><span>受体亚型</span><b>×</b><span>占据率</span><b>×</b><span>时间模式</span><b>=</b><span>临床效应与风险</span></div>
-      <div class="hero-actions"><a class="btn btn-primary" href="#cases"><span>进入临床推理</span><span>→</span></a><a class="btn btn-ghost" href="#circuit"><span>看基底节环路</span></a><button class="btn btn-ghost" id="startRecall" type="button"><span>隐藏标注，挑战回忆</span></button></div>
+      <div class="hero-actions"><a class="btn btn-primary" href="#cases"><span>进入临床推理</span><span>→</span></a><a class="btn btn-ghost" href="#circuit"><span>看基底节环路</span></a><button class="btn btn-ghost" id="startRecall" type="button" aria-pressed="false"><span>隐藏标注，挑战回忆</span></button></div>
       <div class="hero-note"><span>◈</span><span>教学示意图，非真实影像、非比例。多巴胺参与奖赏、动机、显著性与强化学习，不能简单等同于“快乐”。阈值与时间窗为群体规律，个体差异大，不构成诊疗建议。<a class="ref-inline" href="#ref3">[3]</a></span></div>
     </div>
     <div class="brain-card">
@@ -430,7 +416,7 @@
         <ellipse class="anatomy-part" cx="294" cy="317" rx="18" ry="14"/>
         <text class="anatomy-label" x="112" y="125">前额叶皮质</text><text class="anatomy-sub" x="112" y="141">PFC · 工作记忆 / 执行</text><path class="leader" d="M175 148L164 174"/>
         <text class="anatomy-label" x="309" y="149">背侧纹状体</text><text class="anatomy-sub" x="309" y="165">尾状核 / 壳核</text><path class="leader" d="M346 169L346 181"/>
-        <text class="anatomy-label" x="241" y="258">伏隔核</text><text class="anatomy-sub" x="241" y="274">NAc · 腹侧纹状体</text><path class="leader" d="M302 269L315 271"/>
+        <text class="anatomy-label" x="210" y="256">伏隔核</text><text class="anatomy-sub" x="210" y="272">NAc · 腹侧纹状体</text><path class="leader" d="M298 267L315 271"/>
         <text class="anatomy-label" x="236" y="375">杏仁核 / 海马</text><path class="leader" d="M300 357L310 337"/>
         <text class="anatomy-label" x="520" y="323">黑质致密区</text><text class="anatomy-sub" x="520" y="339">SNc · A9</text><path class="leader" d="M511 333L489 340"/>
         <text class="anatomy-label" x="525" y="370">腹侧被盖区</text><text class="anatomy-sub" x="525" y="386">VTA · A10</text><path class="leader" d="M516 372L488 361"/>
@@ -498,7 +484,7 @@
         </div>
         <svg id="synapseSvg" class="playing mode-normal" data-step="0" viewBox="0 0 650 560" role="img" aria-labelledby="synTitle synDesc">
           <title id="synTitle">多巴胺突触传递与药物作用位点动画</title><desc id="synDesc">显示多巴胺合成、囊泡储存、钙离子触发释放、受体结合以及转运体再摄取。</desc>
-          <defs><filter id="smallGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrowTeal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#40dbc5"/></marker></defs>
+          <defs><filter id="synGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="smallGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrowTeal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#40dbc5"/></marker></defs>
           <text class="svg-small" x="30" y="30">突触前多巴胺能神经末梢</text>
           <path class="pre" d="M75 55C126 25 521 25 574 55L570 216C553 263 500 280 433 285L169 285C113 276 75 252 70 214Z"/>
           <path class="membrane" d="M95 270C210 294 437 294 552 270"/>
@@ -515,12 +501,12 @@
           <g class="target-zone step-vesicle">
             <g><circle class="vesicle" cx="193" cy="183" r="28"/><circle class="vesicle-core" cx="183" cy="175" r="4"/><circle class="vesicle-core" cx="201" cy="171" r="4"/><circle class="vesicle-core" cx="202" cy="190" r="4"/><circle class="vesicle-core" cx="184" cy="195" r="4"/></g>
             <g><circle class="vesicle" cx="430" cy="176" r="28"/><circle class="vesicle-core" cx="420" cy="168" r="4"/><circle class="vesicle-core" cx="438" cy="165" r="4"/><circle class="vesicle-core" cx="439" cy="184" r="4"/><circle class="vesicle-core" cx="420" cy="188" r="4"/></g>
-            <text class="svg-label" x="141" y="231">VMAT2 → 装入囊泡</text><path d="M276 178C300 158 321 157 341 169" fill="none" stroke="#40dbc5" marker-end="url(#arrowTeal)"/><circle class="da" cx="278" cy="177" r="5"/><text class="svg-small" x="298" y="201">胞质 DA</text>
-            <g class="mode-mark vmat-x"><circle cx="171" cy="158" r="17" fill="#ff718b"/><text x="163" y="166" fill="#071019" font-size="21" font-weight="900">×</text></g>
+            <text class="svg-label" x="150" y="232">VMAT2 → 装入囊泡</text><path d="M352 148C372 144 388 150 400 164" fill="none" stroke="#40dbc5" marker-end="url(#arrowTeal)"/><circle class="da" cx="342" cy="148" r="5"/><text class="svg-small" x="318" y="135">胞质 DA</text>
+            <g class="mode-mark vmat-x"><circle cx="394" cy="160" r="17" fill="#ff718b"/><text x="386" y="168" fill="#071019" font-size="21" font-weight="900">×</text></g>
           </g>
           <g class="target-zone step-release">
             <g class="fusion"><circle class="vesicle" cx="322" cy="211" r="29"/><circle class="vesicle-core" cx="311" cy="202" r="4"/><circle class="vesicle-core" cx="330" cy="199" r="4"/><circle class="vesicle-core" cx="333" cy="218" r="4"/><circle class="vesicle-core" cx="314" cy="221" r="4"/></g>
-            <path d="M89 130V201" stroke="#67b7ff" stroke-width="2" marker-end="url(#arrowTeal)"/><text class="svg-label" x="96" y="149">Ca²⁺ 内流</text><g class="ca-flow"><circle cx="89" cy="168" r="5" fill="#67b7ff"/><circle cx="89" cy="191" r="5" fill="#67b7ff"/></g><text class="svg-small" x="97" y="224">触发囊泡融合与释放</text>
+            <path d="M89 130V201" stroke="#67b7ff" stroke-width="2" marker-end="url(#arrowTeal)"/><text class="svg-label" x="96" y="149">Ca²⁺ 内流</text><g class="ca-flow"><circle cx="89" cy="168" r="5" fill="#67b7ff"/><circle cx="89" cy="191" r="5" fill="#67b7ff"/></g><text class="svg-small" x="82" y="216">触发囊泡</text><text class="svg-small" x="82" y="229">融合与释放</text>
           </g>
           <g>
             <circle class="da released r1" cx="307" cy="276" r="6" style="--dx:-40px;--dy:112px"/><circle class="da released r2" cx="323" cy="277" r="6" style="--dx:4px;--dy:117px"/><circle class="da released r3" cx="336" cy="276" r="6" style="--dx:56px;--dy:113px"/><circle class="da released r4" cx="313" cy="277" r="5" style="--dx:-103px;--dy:101px"/><circle class="da released r5" cx="330" cy="277" r="5" style="--dx:128px;--dy:106px"/><circle class="da released r6" cx="320" cy="277" r="5" style="--dx:-174px;--dy:96px"/>
@@ -528,7 +514,7 @@
           <g class="target-zone step-clear">
             <path d="M129 256L145 238L161 256L155 280L135 280Z" fill="#254857" stroke="#67b7ff" stroke-width="2"/><text class="svg-strong" x="117" y="304">DAT</text><path class="dat-arrow" d="M144 335V289" stroke="#67b7ff" stroke-width="3" marker-end="url(#arrowTeal)"/><text class="svg-small" x="81" y="329">再摄取</text>
             <g class="mode-mark dat-x"><circle cx="145" cy="259" r="22" fill="#ff718b"/><text x="135" y="269" fill="#071019" font-size="29" font-weight="900">×</text></g>
-            <text class="svg-label" x="208" y="152">MAO</text><text class="svg-small" x="204" y="169">胞质代谢</text><text class="svg-label" x="477" y="330">COMT / MAO</text><text class="svg-small" x="487" y="347">代谢清除</text><text class="svg-small" x="462" y="365">终产物之一：HVA</text>
+            <text class="svg-label" x="480" y="168">MAO</text><text class="svg-small" x="480" y="184">胞内线粒体代谢</text><text class="svg-label" x="466" y="330">COMT（胞外/胶质）</text><text class="svg-small" x="466" y="347">前额叶清除尤关键</text><text class="svg-small" x="466" y="365">终产物之一：HVA</text>
           </g>
           <g class="target-zone step-receptor">
             <path d="M258 399L266 377L277 399L286 377L296 399L304 378L314 403" fill="none" stroke="#a38bff" stroke-width="5"/><text class="svg-strong" x="258" y="430">D2 样</text>
@@ -582,12 +568,13 @@
           <path class="cg-edge exc" data-edge="stn_gpi" d="M432 272C418 288 404 298 394 308" marker-end="url(#cgArrow)"/>
           <path class="cg-edge inh" data-edge="gpi_thal" d="M298 332H272" marker-end="url(#cgArrow)"/>
           <path class="cg-edge exc" data-edge="thal_ctx" d="M178 308C120 250 130 120 268 58" marker-end="url(#cgArrow)"/>
-          <path class="cg-edge da" data-edge="da_d1" d="M330 400C260 370 196 260 198 180"/>
-          <path class="cg-edge da" data-edge="da_d2" d="M412 400C486 372 556 262 560 180"/>
-          <text class="cg-sign" x="252" y="96" fill="#40dbc5">+</text><text class="cg-sign" x="492" y="96" fill="#40dbc5">+</text>
+          <path class="cg-edge da" data-edge="da_d1" d="M330 400C260 370 196 260 198 180" marker-end="url(#cgArrow)"/>
+          <path class="cg-edge da" data-edge="da_d2" d="M412 400C486 372 556 262 560 180" marker-end="url(#cgArrow)"/>
+          <text class="cg-sign" x="252" y="96" fill="#40dbc5">+</text><text class="cg-sign" x="492" y="96" fill="#40dbc5">+</text><text class="cg-sign" x="438" y="148" fill="#40dbc5">+</text>
           <text class="cg-sign" x="240" y="248" fill="#a38bff">−</text><text class="cg-sign" x="622" y="202" fill="#a38bff">−</text>
           <text class="cg-sign" x="528" y="240" fill="#a38bff">−</text><text class="cg-sign" x="418" y="292" fill="#40dbc5">+</text>
           <text class="cg-sign" x="278" y="324" fill="#a38bff">−</text><text class="cg-sign" x="126" y="196" fill="#40dbc5">+</text>
+          <text class="cg-sign" x="192" y="254" fill="#f0c768">+</text><text class="cg-sign" x="522" y="294" fill="#f0c768">−</text>
           <text class="cg-tag" x="204" y="296">直接通路</text><text class="cg-tag" x="592" y="296">间接通路</text>
           <text class="cg-tag" x="474" y="206">超直接</text>
           <rect class="cg-node" x="268" y="18" width="224" height="46" rx="13"/>
@@ -615,10 +602,10 @@
         <h3 id="circuitTitle">正常：两条通路相互制衡</h3>
         <p id="circuitText">多巴胺经 D1 受体增强直接通路（抑制 GPi），经 D2 受体抑制间接通路（减少对 STN 的去抑制）。净效应是降低 GPi 对丘脑的强直性抑制，让选定的运动程序得以放行。</p>
         <div class="output-box">
-          <b><span>丘脑 → 皮质运动驱动（净输出）</span></b>
+          <b><span>丘脑 → 皮质运动驱动（与 GPi 抑制性输出方向相反）</span></b>
           <div class="output-track"><span class="output-knob" id="outputKnob" style="left:55%"></span></div>
           <div class="output-scale"><span>运动减少 / 迟缓</span><span>正常</span><span>运动过多 / 异动</span></div>
-          <div class="output-verdict" id="outputVerdict">输出适中：动作可启动、可终止</div>
+          <div class="output-verdict" id="outputVerdict">丘脑驱动适中（GPi 抑制适度）：动作可启动、可终止</div>
         </div>
         <div class="mini-info"><b>机制链条</b><span id="circuitChain">DA 正常 → 直接 / 间接通路平衡 → GPi 强直抑制适中 → 丘脑去抑制适度 → 运动程序正常放行。</span></div>
         <div class="mini-info"><b>临床对应</b><span id="circuitClinic">这一格是参照系。下面四种状态都只改动其中一个环节，却产生方向相反的运动症状。</span></div>
@@ -639,15 +626,15 @@
           </div>
         </div>
         <input class="occ-slider" id="occSlider" type="range" min="0" max="100" value="72" step="1" aria-label="D2 受体占据率百分比">
-        <div class="occ-bands" aria-hidden="true">
-          <span style="flex:50;background:#3f6f8f"><span>0–50 疗效多不足</span></span><span style="flex:15;background:#c9a44a"><span>50–65 PRL 可升高</span></span><span style="flex:15;background:#40dbc5"><span>65–80 经典疗效窗</span></span><span style="flex:20;background:#ff718b"><span>80+ EPS 高风险</span></span>
+        <div class="occ-bands" id="occBands" aria-hidden="true">
+          <span style="flex:50;background:#3f6f8f"><span>0–50 疗效多不足</span></span><span style="flex:15;background:#5d8fa0"><span>50–65 过渡 / 低透脑药 PRL↑</span></span><span style="flex:15;background:#40dbc5"><span>65–80 疗效窗（&gt;72% PRL↑）</span></span><span style="flex:20;background:#ff718b"><span>80+ EPS 高风险</span></span>
         </div>
         <div class="occ-bars">
           <div class="occ-bar"><b><span>抗精神病疗效（群体趋势）</span><em id="occEffLabel">充分</em></b><div class="occ-track"><span class="occ-fill" id="occEff" style="width:80%;background:var(--teal)"></span></div></div>
           <div class="occ-bar"><b><span>高催乳素血症风险</span><em id="occPrlLabel">升高</em></b><div class="occ-track"><span class="occ-fill" id="occPrl" style="width:70%;background:var(--gold)"></span></div></div>
           <div class="occ-bar"><b><span>锥体外系反应（EPS）风险</span><em id="occEpsLabel">上升</em></b><div class="occ-track"><span class="occ-fill" id="occEps" style="width:45%;background:var(--coral)"></span></div></div>
         </div>
-        <div class="occ-note" id="occNote">经典完全拮抗剂的疗效窗约 65–80%；EPS 风险在超过约 75–85% 时明显上升；催乳素升高阈值更低（约 &gt;72%，文献范围 50–73%）。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref12">[12]</a></div>
+        <div class="occ-note" id="occNote">经典完全拮抗剂的疗效窗约 65–80%；EPS 风险在超过约 75–85% 时明显上升；催乳素升高阈值低于 EPS 阈值（约 &gt;72%，常落在疗效窗内；因垂体位于血脑屏障外，部分低透脑药在纹状体占据率 50–73% 时即可显著升高 PRL）。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref12">[12]</a><a class="ref-inline" href="#ref51">[51]</a></div>
       </article>
       <aside class="occ-panel">
         <div class="section-kicker">点击药物，看它落在哪个区间</div>
@@ -668,13 +655,13 @@
 
     <div class="section-head" style="margin-top:46px"><div><div class="section-kicker">DRUG-INDUCED MOVEMENT DISORDERS</div><h2 style="font-size:clamp(24px,2.6vw,34px)">按出现时间排队的四种 EPS + 一个急症</h2></div><p>时间窗本身就是鉴别诊断工具。点击每一格，看它的典型表现、最容易被误诊成什么、以及处理方向与禁忌。</p></div>
     <div class="timeline" id="timeline" role="tablist" aria-label="药源性运动障碍时间轴">
-      <button class="tl-btn active" style="--c:var(--blue)" data-tl="dystonia" type="button" role="tab"><span class="tl-when">数小时 – 1 周</span><b><span>急性肌张力障碍</span></b><small><span>最早出现；儿童青少年、男性多见</span></small></button>
-      <button class="tl-btn" style="--c:var(--coral)" data-tl="akathisia" type="button" role="tab"><span class="tl-when">1 – 2 周</span><b><span>静坐不能</span></b><small><span>最易被误诊为“激越加重”</span></small></button>
-      <button class="tl-btn" style="--c:var(--teal)" data-tl="parkinsonism" type="button" role="tab"><span class="tl-when">1 – 2 月</span><b><span>药源性帕金森综合征</span></b><small><span>隐匿起病、双侧对称</span></small></button>
-      <button class="tl-btn" style="--c:var(--violet)" data-tl="td" type="button" role="tab"><span class="tl-when">数月 – 数年</span><b><span>迟发性运动障碍</span></b><small><span>抗胆碱能药会加重，应避免</span></small></button>
-      <button class="tl-btn" style="--c:var(--danger)" data-tl="nms" type="button" role="tab"><span class="tl-when">任意时间 · 急症</span><b><span>恶性综合征 NMS</span></b><small><span>多在 10 天 – 半月内，加量过快时</span></small></button>
+      <button class="tl-btn active" style="--c:var(--blue)" data-tl="dystonia" type="button" role="tab" aria-selected="true"><span class="tl-when">数小时 – 1 周</span><b><span>急性肌张力障碍</span></b><small><span>最早出现；儿童青少年、男性多见</span></small></button>
+      <button class="tl-btn" style="--c:var(--coral)" data-tl="akathisia" type="button" role="tab" aria-selected="false"><span class="tl-when">1 – 2 周</span><b><span>静坐不能</span></b><small><span>最易被误诊为“激越加重”</span></small></button>
+      <button class="tl-btn" style="--c:var(--teal)" data-tl="parkinsonism" type="button" role="tab" aria-selected="false"><span class="tl-when">1 – 2 月</span><b><span>药源性帕金森综合征</span></b><small><span>隐匿起病、双侧对称</span></small></button>
+      <button class="tl-btn" style="--c:var(--violet)" data-tl="td" type="button" role="tab" aria-selected="false"><span class="tl-when">数月 – 数年</span><b><span>迟发性运动障碍</span></b><small><span>抗胆碱能药会加重，应避免</span></small></button>
+      <button class="tl-btn" style="--c:var(--danger)" data-tl="nms" type="button" role="tab" aria-selected="false"><span class="tl-when">任意时间 · 急症</span><b><span>恶性综合征 NMS</span></b><small><span>多在 10 天 – 半月内，加量过快时</span></small></button>
     </div>
-    <div class="tl-detail" id="tlDetail">
+    <div class="tl-detail" id="tlDetail" role="tabpanel">
       <h3 id="tlTitle">急性肌张力障碍</h3>
       <div class="tl-block"><b><span>典型表现</span></b><span id="tlSigns"></span></div>
       <div class="tl-block"><b><span>机制要点</span></b><span id="tlMech"></span></div>
@@ -720,7 +707,7 @@
       <article class="drug-card"><div class="drug-target">代谢酶抑制</div><h3>MAO-B / COMT 抑制剂</h3><p>从不同代谢环节减少多巴胺或左旋多巴降解，从而延长多巴胺能信号。</p><p class="clinical">司来吉兰等 MAO-B 抑制剂与 COMT 抑制剂可用于理解帕金森病药物策略；不能混同 DAT 再摄取抑制。<a class="ref-inline" href="#ref5">[5]</a></p></article>
       <article class="drug-card"><div class="drug-target">突触前自身受体</div><h3>D2 / D3 负反馈</h3><p>突触前自身受体激活可降低多巴胺神经元放电、递质合成与释放，是系统维持稳定的一层“刹车”。</p><p class="clinical">说明多巴胺效应具有位置依赖性：同一受体家族在突触前与突触后承担不同调节任务。<a class="ref-inline" href="#ref1">[1]</a></p></article>
       <article class="drug-card"><div class="drug-target">时间模式</div><h3>紧张性 vs 相位性信号</h3><p>持续背景水平与事件相关瞬时释放传递的信息不同；药物的血药浓度、占据时程与受体适应也会改变净效应。</p><p class="clinical">不要只看“总量”：奖赏预测误差、异常显著性与迟发综合征都提示时间维度和神经适应的重要性。<a class="ref-inline" href="#ref3">[3]</a></p></article>
-      <article class="drug-card"><div class="drug-target">剂量依赖的双向逻辑</div><h3>氨磺必利：同一分子，两种方向</h3><p>低剂量优先阻断突触前 D2/D3 自身受体，解除负反馈、增加多巴胺释放，用于阴性症状；高剂量转为阻断突触后 D2/D3，改善阳性症状。</p><p class="clinical">这是“突触前 vs 突触后”最经典的教学例证。高催乳素血症常见；与卡麦角林、喹高利特等多巴胺能激动剂属配伍禁忌（帕金森病治疗情形除外）。<a class="ref-inline" href="#ref34">[34]</a><a class="ref-inline" href="#ref45">[45]</a></p></article>
+      <article class="drug-card"><div class="drug-target">剂量依赖的双向逻辑</div><h3>氨磺必利：同一分子，两种方向</h3><p>低剂量优先阻断突触前 D2/D3 自身受体，解除负反馈、增加多巴胺释放，用于阴性症状；高剂量转为阻断突触后 D2/D3，改善阳性症状。</p><p class="clinical">这是“突触前 vs 突触后”最经典的教学例证。高催乳素血症常见；与非帕金森病适应证的多巴胺能激动剂（卡麦角林、喹高利特）属配伍禁忌，且氨磺必利本身在帕金森病中也应避免。<a class="ref-inline" href="#ref34">[34]</a><a class="ref-inline" href="#ref45">[45]</a></p></article>
       <article class="drug-card"><div class="drug-target">D3 优先部分激动</div><h3>卡利拉嗪</h3><p>D3/D2 部分激动且对 D3 亲和力更高，兼有 5-HT1A 部分激动。D3 富集于边缘系统，被认为与动机、奖赏和阴性症状维度相关。</p><p class="clinical">在原发阴性症状的对照研究中显示优于利培酮；活性代谢物半衰期长，起效与剂量调整都慢，静坐不能与 EPS 需监测。<a class="ref-inline" href="#ref35">[35]</a></p></article>
       <article class="drug-card"><div class="drug-target">低占据 + 快速解离</div><h3>氯氮平</h3><p>纹状体 D2 占据率通常 ≤60% 即可有效，对 D2 亲和力低、解离快，并作用于多受体系统。是难治性精神分裂症的关键药物。</p><p class="clinical">低占据解释其 EPS 与催乳素风险低，但不解释全部疗效。粒细胞缺乏风险要求定期监测血细胞计数。<a class="ref-inline" href="#ref43">[43]</a><a class="ref-inline" href="#ref13">[13]</a></p></article>
       <article class="drug-card"><div class="drug-target">不阻断 D2 的抗精神病路径</div><h3>匹莫范色林</h3><p>选择性 5-HT2A 反向激动剂 / 拮抗剂，无可测量的多巴胺受体结合，用于帕金森病精神病性症状，不加重运动症状。</p><p class="clinical">说明“抗精神病”不必等于“阻断 D2”。含痴呆相关精神病老年患者死亡率增加的黑框警告；国内尚未上市。<a class="ref-inline" href="#ref26">[26]</a><a class="ref-inline" href="#ref44">[44]</a></p></article>
@@ -738,11 +725,13 @@
       <button class="filter-chip" data-filter="dir:low" type="button"><span>DA 功能不足</span></button>
       <button class="filter-chip" data-filter="dir:high" type="button"><span>DA 功能过度</span></button>
       <button class="filter-chip" data-filter="dir:mix" type="button"><span>环路失衡 / 双向</span></button>
+      <button class="filter-chip" data-filter="dir:endo" type="button"><span>垂体自主分泌</span></button>
       <button class="filter-chip" data-filter="tag:药物性" type="button"><span>药物性</span></button>
       <button class="filter-chip" data-filter="tag:神经变性" type="button"><span>神经变性</span></button>
       <button class="filter-chip" data-filter="tag:神经发育" type="button"><span>神经发育</span></button>
       <button class="filter-chip" data-filter="tag:神经内分泌" type="button"><span>神经内分泌</span></button>
       <button class="filter-chip" data-filter="tag:精神障碍" type="button"><span>精神障碍</span></button>
+      <button class="filter-chip" data-filter="tag:睡眠相关" type="button"><span>睡眠相关</span></button>
       <button class="filter-chip" data-filter="tag:遗传代谢" type="button"><span>遗传 / 合成缺陷</span></button>
       <span class="filter-count" id="dzCount">显示 18 / 18</span>
     </div>
@@ -775,7 +764,7 @@
         <tbody>
           <tr><td><span>中脑-边缘 / 关联纹状体</span></td><td><span>减轻多巴胺介导的精神病性症状，是抗精神病作用的核心机制之一</span></td><td><span><strong>治疗目标</strong>，但不等于纠正全部病因</span></td></tr>
           <tr><td><span>黑质-纹状体</span></td><td><span>急性肌张力障碍 → 静坐不能 → 药源性帕金森综合征，按时间窗依次出现</span></td><td><span><strong>运动通路被波及</strong>；第二代药风险并非为零</span></td></tr>
-          <tr><td><span>结节-漏斗</span></td><td><span>解除多巴胺对催乳素的抑制 → 高催乳素血症，阈值低于抗精神病疗效窗</span></td><td><span><strong>松开泌乳刹车</strong>，所以 PRL 先于 EPS 出现</span></td></tr>
+          <tr><td><span>结节-漏斗</span></td><td><span>解除多巴胺对催乳素的抑制 → 高催乳素血症；阈值低于 EPS 阈值（约 &gt;72%，垂体位于血脑屏障外，低透脑药可在更低纹状体占据率出现）</span></td><td><span><strong>松开泌乳刹车</strong>，所以 PRL 常先于 EPS 出现</span></td></tr>
           <tr><td><span>长期阻断后的受体与环路适应</span></td><td><span>迟发性运动障碍：方向反转为“多动”，VMAT2 抑制剂而非加强 D2 阻断</span></td><td><span><strong>时间维度改变结论</strong>；抗胆碱能药反而加重</span></td></tr>
         </tbody>
       </table>
@@ -801,7 +790,10 @@
         <div class="case-nav">
           <button class="btn btn-ghost" id="casePrev" type="button"><span>← 上一例</span></button>
           <span class="case-progress" id="caseProgress">已完成 0 / 8</span>
-          <button class="btn btn-primary" id="caseNext" type="button"><span>下一例 →</span></button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="resetCases" type="button"><span>重置病例</span></button>
+            <button class="btn btn-primary" id="caseNext" type="button"><span>下一例 →</span></button>
+          </div>
         </div>
       </article>
     </div>
@@ -819,14 +811,14 @@
         <div class="evidence-note"><strong>两个定位点：</strong>A9 黑质主要去纹状体；A10 VTA 兵分两路，去边缘与皮质。下丘脑短通路单独记。</div>
       </article>
       <div class="flip-grid">
-        <button class="flip" style="--c:var(--teal)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“运动迟缓”</span></b><small><span>点击回忆通路、疾病与药物策略</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>黑质-纹状体</span></b><span>SNc → 背侧纹状体；帕金森病 DA 不足；左旋多巴 / 受体激动剂。</span><small><span>少了就慢</span></small></span></span></button>
-        <button class="flip" style="--c:var(--coral)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“异常显著性”</span></b><small><span>点击回忆与阳性症状、奖赏的联系</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>中脑-边缘 / 纹状体</span></b><span>VTA → 伏隔核等；预测误差与强化学习。成瘾和精神病性症状涉及不同网络背景。</span><small><span>不是简单快乐</span></small></span></span></button>
-        <button class="flip" style="--c:var(--violet)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“工作记忆”</span></b><small><span>点击回忆皮质投射与证据边界</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>中脑-皮质</span></b><span>VTA → 前额叶等；参与执行与认知。前额叶低 DA 是模型，不足以解释全部阴性/认知症状。</span><small><span>模型 ≠ 定论</span></small></span></span></button>
-        <button class="flip" style="--c:var(--gold)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“泌乳、闭经”</span></b><small><span>点击回忆刹车为何被松开</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>结节-漏斗</span></b><span>DA 经垂体门脉抑制催乳素；D2 阻断解除抑制。D2 激动则相反。</span><small><span>DA 是催乳素刹车</span></small></span></span></button>
-        <button class="flip" style="--c:var(--teal)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“D2 占据率 84%”</span></b><small><span>点击回忆疗效窗与风险阈值</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>已越过 EPS 风险区</span></b><span>经典疗效窗约 65–80%；EPS 风险在超过约 75–85% 时陡增；PRL 阈值更低（约 &gt;72%）。阿立哌唑 &gt;85% 仍有效，氯氮平 ≤60% 即可。</span><small><span>阈值因药而异</span></small></span></span></button>
-        <button class="flip" style="--c:var(--coral)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“坐立不安、来回踱步”</span></b><small><span>点击回忆最危险的误判</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>静坐不能，不是激越</span></b><span>多在用药 1–2 周出现。误判为精神病性激越而加量会恶化。抗胆碱能药通常无效，考虑减量换药、普萘洛尔或苯二氮䓬。</span><small><span>加量是陷阱</span></small></span></span></button>
-        <button class="flip" style="--c:var(--violet)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“儿童晨轻暮重、足尖行走”</span></b><small><span>点击回忆一个可治的误诊</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>多巴反应性肌张力障碍</span></b><span>GCH1 → BH4 不足 → TH 活性下降，DA 合成不足但神经元保留。小剂量左旋多巴显著持久疗效；易被误诊为脑瘫。</span><small><span>合成缺陷 ≠ 神经元丢失</span></small></span></span></button>
-        <button class="flip" style="--c:var(--gold)" type="button"><span class="flip-inner"><span class="flip-face"><b><span>看到“不宁腿提前到下午、蔓延到上肢”</span></b><small><span>点击回忆为什么不能加量</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>Augmentation（症状恶化）</span></b><span>长期多巴胺能治疗的特征性并发症：出现时间提前、强度增加、范围扩展。加量会进一步恶化；2025 AASM 已有条件不推荐常规使用 DA。</span><small><span>时间提前是信号</span></small></span></span></button>
+        <button class="flip" style="--c:var(--teal)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“运动迟缓”</span></b><small><span>点击回忆通路、疾病与药物策略</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>黑质-纹状体</span></b><span>SNc → 背侧纹状体；帕金森病 DA 不足；左旋多巴 / 受体激动剂。</span><small><span>少了就慢</span></small></span></span></button>
+        <button class="flip" style="--c:var(--coral)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“异常显著性”</span></b><small><span>点击回忆与阳性症状、奖赏的联系</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>中脑-边缘 / 纹状体</span></b><span>VTA → 伏隔核等；预测误差与强化学习。成瘾和精神病性症状涉及不同网络背景。</span><small><span>不是简单快乐</span></small></span></span></button>
+        <button class="flip" style="--c:var(--violet)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“工作记忆”</span></b><small><span>点击回忆皮质投射与证据边界</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>中脑-皮质</span></b><span>VTA → 前额叶等；参与执行与认知。前额叶低 DA 是模型，不足以解释全部阴性/认知症状。</span><small><span>模型 ≠ 定论</span></small></span></span></button>
+        <button class="flip" style="--c:var(--gold)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“泌乳、闭经”</span></b><small><span>点击回忆刹车为何被松开</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>结节-漏斗</span></b><span>DA 经垂体门脉抑制催乳素；D2 阻断解除抑制。D2 激动则相反。</span><small><span>DA 是催乳素刹车</span></small></span></span></button>
+        <button class="flip" style="--c:var(--teal)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“D2 占据率 84%”</span></b><small><span>点击回忆疗效窗与风险阈值</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>已越过 EPS 风险区</span></b><span>经典疗效窗约 65–80%；EPS 风险在约 75–85% 以上陡增；PRL 阈值低于 EPS 阈值（约 &gt;72%，低透脑药可在 50–73% 升高）。阿立哌唑常需 &gt;80–85% 才有效，氯氮平 ≤60% 即可。</span><small><span>阈值因药而异</span></small></span></span></button>
+        <button class="flip" style="--c:var(--coral)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“坐立不安、来回踱步”</span></b><small><span>点击回忆最危险的误判</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>静坐不能，不是激越</span></b><span>多在用药 1–2 周出现。误判为精神病性激越而加量会恶化。抗胆碱能药通常无效，考虑减量换药、普萘洛尔或苯二氮䓬。</span><small><span>加量是陷阱</span></small></span></span></button>
+        <button class="flip" style="--c:var(--violet)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“儿童晨轻暮重、足尖行走”</span></b><small><span>点击回忆一个可治的误诊</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>多巴反应性肌张力障碍</span></b><span>GCH1 → BH4 不足 → TH 活性下降，DA 合成不足但神经元保留。小剂量左旋多巴显著持久疗效；易被误诊为脑瘫。</span><small><span>合成缺陷 ≠ 神经元丢失</span></small></span></span></button>
+        <button class="flip" style="--c:var(--gold)" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face"><b><span>看到“不宁腿提前到下午、蔓延到上肢”</span></b><small><span>点击回忆为什么不能加量</span></small><span>↻ 翻牌</span></span><span class="flip-face flip-back"><b><span>Augmentation（症状恶化）</span></b><span>长期多巴胺能治疗的特征性并发症：出现时间提前、强度增加、范围扩展。加量会进一步恶化；2025 AASM 已有条件不推荐常规使用 DA。</span><small><span>时间提前是信号</span></small></span></span></button>
       </div>
     </div>
   </section>
@@ -873,8 +865,8 @@
         <li id="ref27">2023 年左旋多巴诱导异动症机制综述：脉冲式刺激、D1 过度激活与直接 / 间接通路失衡、NMDA 受体改变；金刚烷胺获批用于异动症。<a href="https://aka.doubaocdn.com/l/s1Tt22LofC" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref28">Progress in Neurobiology 2024：左旋多巴半衰期约 60–90 min、缓冲能力丧失与脉冲式刺激；治疗 5 年以上异动症发生率 &gt;50%，10 年可达 90%。<a href="https://aka.doubaocdn.com/l/EehoPoRINo" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref29">中晚期帕金森病循证治疗指南：持续性多巴胺能刺激（CDS）理念与剂峰异动处理路径。<a href="https://aka.doubaocdn.com/l/2GEWAEKI9G" target="_blank" rel="noopener">查看指南</a></li>
-        <li id="ref30">中国抽动障碍诊断与治疗专家共识（2017 实用版）：一线硫必利、阿立哌唑、可乐定；氟哌啶醇二线；共患 ADHD 的选药倾向。<a href="https://aka.doubaocdn.com/l/eI64HRzdSP" target="_blank" rel="noopener">查看共识</a></li>
-        <li id="ref31">图雷特综合征治疗指南（2009）：皮质—纹状体—丘脑—皮质环路去抑制；丁苯那嗪疗效与氟哌啶醇相当但不引起迟发性运动障碍（C 类证据）。<a href="https://aka.doubaocdn.com/l/HGGiWal2Ay" target="_blank" rel="noopener">查看指南</a></li>
+        <li id="ref30">中国抽动障碍诊断与治疗专家共识（2017 实用版及 2020 更新）：轻中度首选综合行为干预（CBIT），药物一线硫必利、阿立哌唑、可乐定；氟哌啶醇二线；共患 ADHD 的选药倾向。<a href="https://aka.doubaocdn.com/l/eI64HRzdSP" target="_blank" rel="noopener">查看共识</a></li>
+        <li id="ref31">图雷特综合征治疗指南（2009，参考 2019 AAN 更新）：皮质—纹状体—丘脑—皮质环路去抑制；综合行为干预与药物分层；丁苯那嗪等 VMAT2 抑制剂不引起迟发性运动障碍。<a href="https://aka.doubaocdn.com/l/HGGiWal2Ay" target="_blank" rel="noopener">查看指南</a></li>
         <li id="ref32">抽动障碍计算模型：相位性与紧张性多巴胺均升高，分别促进抽动学习与表达；抗精神病药阻断突触后 D2 增强间接通路 NoGo。<a href="https://aka.doubaocdn.com/l/zKfTQgvNaw" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref33">16 项 PET/SPECT Meta 分析：成人图雷特综合征 DAT 结合升高、D2/3 结合偏低趋势，不支持经典受体超敏假说。<a href="https://aka.doubaocdn.com/l/5b1UvOJ8eH" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref34">氨磺必利说明书：低剂量阻断突触前 D2/D3 自身受体、高剂量阻断突触后受体；与多巴胺能激动剂（卡麦角林、喹高利特）配伍禁忌；肾功能不全减量。<a href="https://aka.doubaocdn.com/l/EbedWRZI2C" target="_blank" rel="noopener">查看说明书</a></li>
@@ -883,7 +875,7 @@
         <li id="ref37">中国泌乳素瘤诊治共识（2025 更新）：溴隐亭耐药者换用卡麦角林；药物性高催乳素血症以停药 / 换药为首要处理。<a href="https://aka.doubaocdn.com/l/PqCYviKpD0" target="_blank" rel="noopener">查看共识</a></li>
         <li id="ref38">多巴反应性肌张力障碍：GCH1 突变 → GTP 环化水解酶 1 缺陷 → BH4 不足 → 酪氨酸羟化酶活性下降；小剂量左旋多巴显著持久疗效。<a href="https://aka.doubaocdn.com/l/Xt7Vpk1et5" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref39">中国肌张力障碍诊断与治疗指南（2020）：不明原因肌张力障碍应行左旋多巴试验；多巴胺耗竭剂与受体阻断药可致迟发综合征。<a href="https://aka.doubaocdn.com/l/QHXUJQAtft" target="_blank" rel="noopener">查看指南</a></li>
-        <li id="ref40">KINECT-HD 随机对照研究：氘丁苯那嗪改善亨廷顿病舞蹈症（TMC 评分变化约 −3.2）。<a href="https://aka.doubaocdn.com/l/eNRd6TjitU" target="_blank" rel="noopener">查看文献</a></li>
+        <li id="ref40">KINECT-HD 随机对照研究（Furr Stimming 等，2023，Lancet Neurology）：缬苯那嗪改善亨廷顿病舞蹈症（相对安慰剂 TMC 评分变化约 −3.2）。<a href="https://aka.doubaocdn.com/l/eNRd6TjitU" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref41">ACS Chemical Neuroscience 2022 综述：躁狂期腹侧纹状体奖赏系统过度活跃；抑郁中伏隔核多巴胺功能下降与快感缺失、动机不足。<a href="https://aka.doubaocdn.com/l/02XaQtoY9m" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref42">精神分裂症突触前多巴胺 Meta 分析：合成 / 释放能力升高效应量约 d=0.8；DAT 与 VMAT2 多无异常；背外侧前额叶多巴胺释放下降。<a href="https://aka.doubaocdn.com/l/VKxa74KuKT" target="_blank" rel="noopener">查看文献</a></li>
         <li id="ref43">氯氮平与难治性精神分裂症：低 D2 占据率（平均 &lt;50–60%）与快速解离；粒细胞缺乏风险与血常规监测。<a href="https://aka.doubaocdn.com/l/BnUinBrOQX" target="_blank" rel="noopener">查看文献</a></li>
@@ -907,6 +899,22 @@
   "use strict";
   const $=(s,root=document)=>root.querySelector(s);
   const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+
+  /* ===== 行内引文自动展开参考资料并定位 ===== */
+  function openRefById(id){
+    const target=document.getElementById(id);if(!target)return;
+    const det=target.closest("details");if(det)det.open=true;
+    $$(".refs li.ref-hit").forEach(li=>li.classList.remove("ref-hit"));
+    target.classList.add("ref-hit");
+    requestAnimationFrame(()=>target.scrollIntoView({behavior:"smooth",block:"center"}));
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a.ref-inline");if(!a)return;
+    const hash=a.getAttribute("href");
+    if(hash&&hash.startsWith("#ref")){e.preventDefault();openRefById(hash.slice(1))}
+  });
+  window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#ref"))openRefById(location.hash.slice(1))});
+  if(location.hash.startsWith("#ref"))openRefById(location.hash.slice(1));
 
   /* ===== 四条通路联动 ===== */
   const pathways={
@@ -951,7 +959,14 @@
     d2:{title:"D2 拮抗：递质仍可释放",text:"D2 拮抗剂主要挡住突触后受体，不是把多巴胺“清空”。在黑质-纹状体与结节-漏斗通路，同一机制可分别产生 EPS 与高催乳素血症。"},
     partial:{title:"D2 部分激动：有激动，但封顶",text:"部分激动剂有内在活性上限，净效应取决于内源性多巴胺环境。阿立哌唑不是简单的弱拮抗剂，也不能保证改善所有阴性或认知症状。"}
   };
-  let currentStep=0,playing=true,timer=null;
+  let currentStep=0,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,timer=null;
+  const modeStep={blocked:4,vmat:1,d2:3,partial:3};
+  function syncPlayUi(){
+    $("#synapseSvg").classList.toggle("playing",playing);
+    $("#playSynapse").classList.toggle("active",playing);
+    $("#playSynapse").setAttribute("aria-pressed",String(playing));
+    $("#playSynapse span").textContent=playing?"暂停动画":"播放动画";
+  }
   function renderStep(n){
     currentStep=(n+steps.length)%steps.length;const d=steps[currentStep];
     $("#synapseSvg").dataset.step=String(currentStep);$("#stepCount").textContent=`STEP 0${currentStep+1} / 05`;$("#stepTitle").textContent=d.title;$("#stepText").innerHTML=`${d.text}<a class="ref-inline" href="#ref${d.ref}">[${d.ref}]</a>`;
@@ -960,17 +975,16 @@
   function restartTimer(){clearInterval(timer);if(playing)timer=setInterval(()=>renderStep(currentStep+1),4500)}
   $$(".step-dot,.process-btn").forEach(el=>el.addEventListener("click",()=>{renderStep(Number(el.dataset.step));restartTimer()}));
   $("#nextStep").addEventListener("click",()=>{renderStep(currentStep+1);restartTimer()});
-  $("#playSynapse").addEventListener("click",()=>{
-    playing=!playing;$("#synapseSvg").classList.toggle("playing",playing);$("#playSynapse").classList.toggle("active",playing);$("#playSynapse").setAttribute("aria-pressed",String(playing));$("#playSynapse span").textContent=playing?"暂停动画":"播放动画";restartTimer();
-  });
+  $("#playSynapse").addEventListener("click",()=>{playing=!playing;syncPlayUi();restartTimer()});
   $$('[data-mode]').forEach(btn=>btn.addEventListener("click",()=>{
     const mode=btn.dataset.mode;$$('[data-mode]').forEach(b=>b.classList.toggle("active",b===btn));
     $("#synapseSvg").className.baseVal=`${playing?"playing ":""}mode-${mode}`;$("#modeTitle").textContent=modes[mode].title;$("#modeText").textContent=modes[mode].text;
+    if(modeStep[mode]!==undefined){renderStep(modeStep[mode]);restartTimer()}
   }));
-  renderStep(0);restartTimer();
+  syncPlayUi();renderStep(0);restartTimer();
 
   /* ===== 疾病对照矩阵：18 种 ===== */
-  const dirLabel={low:"DA 不足",high:"DA 过度",mix:"环路失衡"};
+  const dirLabel={low:"DA 不足",high:"DA 过度",mix:"环路失衡",endo:"垂体自主分泌"};
   const dz=[
     {id:"schizo",name:"精神分裂症",en:"STRIATAL HYPERDOPAMINERGIA",dir:"mix",tags:["精神障碍"],mCore:"关联纹状体突触前 DA 合成 / 释放↑；DLPFC 释放↓",mDiff:"物质所致 / 躁狂 / PD 精神病",mTreat:"D2 拮抗或部分激动；难治性氯氮平",mTrap:"阴性症状≠EPS；氯氮平需查血常规",
       intro:"最一致的证据是关联纹状体突触前多巴胺合成与释放能力升高（Meta 效应量约 d=0.8），而 DAT 与 VMAT2 多无异常；背外侧前额叶多巴胺释放下降与阴性 / 认知症状相关。因此不是“全脑 DA 都高”，而是不同区域方向相反。",
@@ -1036,15 +1050,15 @@
       pitfall:"恢复后再用药复发风险可达 30%，需至少间隔 2 周并换用低风险药；帕金森病患者不可骤停多巴胺能药物。",
       hook:"强直 + 高热 + CK↑ + 意识改变；反射减弱区别于 SS。"},
     {id:"drugprl",name:"药源性高催乳素血症",en:"DRUG-INDUCED HYPERPROLACTINEMIA",dir:"low",tags:["药物性","神经内分泌"],mCore:"垂体 D2 被阻断，PRL 脱抑制",mDiff:"泌乳素瘤 / 甲减 / 妊娠 / 肾衰",mTreat:"减量或换阿立哌唑；先排除其他病因",mTrap:"加 DA 激动剂可加重精神病；配伍禁忌",
-      intro:"结节-漏斗通路的多巴胺是催乳素的生理刹车。D2 阻断解除抑制后催乳素升高，其阈值低于抗精神病疗效窗（约 >72%，文献范围 50–73%），因此常在 EPS 之前出现。",
+      intro:"结节-漏斗通路的多巴胺是催乳素的生理刹车。D2 阻断解除抑制后催乳素升高，其阈值低于 EPS 阈值（约 >72%，常落在疗效窗内；因垂体位于血脑屏障外，部分低透脑药物在纹状体占据率 50–73% 时即可升高），因此常在 EPS 之前出现。",
       chain:["抗精神病药阻断垂体前叶 D2 受体","对催乳素分泌的抑制被解除","溢乳、月经紊乱 / 闭经、性功能障碍，长期可致骨量丢失"],
       evidence:"氨磺必利、利培酮、帕利哌酮与第一代药常见；阿立哌唑因部分激动常可降低催乳素。需排除妊娠、甲减、泌乳素瘤、肾衰与应激。",refs:[11,51,7,34],
       path:"结节-漏斗 → 垂体门脉 → 垂体前叶 D2。",
       diff:"与泌乳素瘤（催乳素常更高、影像有腺瘤）、原发性甲减、垂体柄效应、巨催乳素血症鉴别。",
       drug:"首要考虑减量或换用对催乳素影响小的药物（如阿立哌唑）；一般不推荐常规加用多巴胺激动剂。",
-      pitfall:"加用溴隐亭 / 卡麦角林可能加重精神病性症状；氨磺必利说明书明确禁与卡麦角林、喹高利特合用。",
-      hook:"PRL 阈值比疗效窗低，所以先出现；换药优于加激动剂。"},
-    {id:"prolactinoma",name:"泌乳素瘤",en:"PROLACTINOMA",dir:"high",tags:["神经内分泌"],mCore:"垂体 PRL 细胞自主分泌，DA 刹车不足",mDiff:"药源性 / 甲减 / 垂体柄效应 / hook 效应",mTreat:"卡麦角林优先；耐药换药或手术",mTrap:"长期大剂量需查心脏瓣膜",
+      pitfall:"加用溴隐亭 / 卡麦角林可能加重精神病性症状；氨磺必利说明书明确禁与非帕金森病适应证的卡麦角林、喹高利特合用。",
+      hook:"PRL 阈值低于 EPS 阈值（垂体在血脑屏障外），所以常先出现；换药优于加激动剂。"},
+    {id:"prolactinoma",name:"泌乳素瘤",en:"PROLACTINOMA",dir:"endo",tags:["神经内分泌"],mCore:"垂体 PRL 细胞自主分泌（非 DA 过度）",mDiff:"药源性 / 甲减 / 垂体柄效应 / hook 效应",mTreat:"卡麦角林优先；耐药换药或手术",mTrap:"长期大剂量需查心脏瓣膜",
       intro:"与药源性高催乳素血症方向相反：这是垂体本身过度分泌，多巴胺激动剂是恢复刹车的一线治疗。女性多表现为月经紊乱、溢乳、不孕；男性常因性欲减退或大腺瘤压迫症状就诊。",
       chain:["垂体催乳素细胞自主性分泌","生理性多巴胺抑制不足以控制分泌","高催乳素 + 腺瘤占位效应"],
       evidence:"Pituitary Society 2023 强推荐卡麦角林优先；国内共识因可及性长期以溴隐亭为首选，耐药者换卡麦角林。耐药定义与停药条件需按共识执行。",refs:[36,37],
@@ -1076,7 +1090,7 @@
       chain:["脑内铁不足 → TH 活性与多巴胺功能受影响","昼夜节律相关的感觉运动症状","长期多巴胺能治疗可诱发 augmentation（症状恶化）"],
       evidence:"2025 AASM 指南强推荐 α2δ 配体与静脉羧基麦芽糖铁，有条件不推荐常规使用左旋多巴与多巴胺激动剂；2021 中国指南仍将 DA 列为首选，存在明确争议。",refs:[21,22,23],
       path:"黑质-纹状体 / 脊髓；铁—多巴胺交互。",
-      diff:"与静坐不能（无昼夜节律、活动不缓解）、周围神经病、夜间腿痉挛、焦虑鉴别；铁蛋白 <75 µg/L 需评估补铁。",
+      diff:"与静坐不能（无昼夜节律、活动不缓解）、周围神经病、夜间腿痉挛、焦虑鉴别；口服补铁常参考铁蛋白 ≤75 µg/L（或 TSAT <20%），静脉羧基麦芽糖铁可放宽至铁蛋白 ≤100 µg/L（或 TSAT <20%）。",
       drug:"按 2025 AASM：α2δ 配体（加巴喷丁类）与静脉铁为强推荐；多巴胺激动剂降级为有条件不推荐常规使用。",
       pitfall:"Augmentation 表现为症状出现时间提前、强度增加、范围向上肢 / 躯干扩展——此时加量会恶化，应减停 DA 并换药。",
       hook:"傍晚加重、活动缓解；症状提前 = augmentation，不是药不够。"},
@@ -1086,7 +1100,7 @@
       evidence:"2018 年 16 项 PET/SPECT Meta 分析发现成人 DAT 结合升高、D2/3 结合反而偏低趋势，不支持经典受体超敏说；因果方向仍存“鸡生蛋”问题。",refs:[30,31,32,33],
       path:"皮质—纹状体—丘脑—皮质环路；D2 受体。",
       diff:"与肌张力障碍（持续姿势、无先兆不适）、肌阵挛（电生理特征）、亨廷顿病、功能性运动鉴别。",
-      drug:"中国 2017 共识一线：硫必利、阿立哌唑、可乐定（尤其共患 ADHD）；氟哌啶醇二线；丁苯那嗪疗效相当但不引起迟发性运动障碍。",
+      drug:"轻中度首选综合行为干预（CBIT）；中重度中国共识一线药物为硫必利、阿立哌唑、可乐定（尤其共患 ADHD）；氟哌啶醇二线；丁苯那嗪等 VMAT2 抑制剂不引起迟发性运动障碍。",
       pitfall:"共患 ADHD 时兴奋剂可能加重抽动，倾向可乐定 / 托莫西汀，或抗抽动药联合小剂量哌甲酯；可乐定贴片骤停可致反跳性高血压。",
       hook:"环路去抑制、尾状核活跃；先兆不适是抽动的标志。"},
     {id:"adhd",name:"注意缺陷多动障碍",en:"ADHD",dir:"low",tags:["神经发育"],mCore:"前额叶—纹状体 DA / NE 调节不足",mDiff:"双相 / 焦虑 / 睡眠不足 / 学习障碍",mTreat:"哌甲酯 / 托莫西汀；共患抽动选可乐定",mTrap:"兴奋剂需评估心血管与滥用风险",
@@ -1104,8 +1118,8 @@
       evidence:"与帕金森病方向相反：PD 是 GPi 输出过高（少动），HD 早期是输出过低（多动）。精神症状与认知下降可早于运动症状。",refs:[40,48],
       path:"黑质-纹状体间接通路；皮质—纹状体—丘脑—皮质环路。",
       diff:"与迟发性运动障碍（用药史）、剂峰异动（服药时间锁定）、棘红细胞增多症、良性遗传性舞蹈病鉴别；基因检测确诊。",
-      drug:"VMAT2 抑制剂（丁苯那嗪、氘丁苯那嗪）控制舞蹈症；精神症状按维度对症处理。",
-      pitfall:"丁苯那嗪与氘丁苯那嗪有抑郁与自杀风险黑框警告；氘丁苯那嗪可延长 QTc（约 8 ms），需评估心脏风险。",
+      drug:"VMAT2 抑制剂（丁苯那嗪、氘丁苯那嗪、缬苯那嗪）控制舞蹈症；精神症状按维度对症处理。",
+      pitfall:"三类 VMAT2 抑制剂在亨廷顿病适应证中均含抑郁与自杀风险黑框警告；氘丁苯那嗪可延长 QTc（约 8 ms），需评估心脏风险。",
       hook:"间接通路先丢 → 输出过低 → 多动；与 PD 正好相反。"},
     {id:"lid",name:"左旋多巴诱导异动症",en:"LEVODOPA-INDUCED DYSKINESIA",dir:"high",tags:["药物性","神经变性"],mCore:"缓冲丧失 + 脉冲式刺激 → D1 过度激活",mDiff:"“关”期震颤 / TD / 双相异动",mTreat:"减单次剂量；金刚烷胺；CDS / DBS",mTrap:"误判为药量不足而加量会加重",
       intro:"在纹状体多巴胺已降低 ≥80% 的背景下，左旋多巴半衰期仅 60–90 分钟，造成非生理性脉冲式刺激。D1 直接通路过度激活、间接通路过度抑制，丘脑对运动皮质的抑制被去抑制，出现剂峰舞蹈 / 肌张力障碍。",
@@ -1144,7 +1158,7 @@
     $("#dzCount").textContent=`显示 ${list.length} / ${dz.length}`;
     $$(".dz-card").forEach(b=>b.addEventListener("click",()=>selectDz(b.dataset.dz)));
     $("#dzMatrixBody").innerHTML=list.map(d=>`<tr data-dz="${d.id}" class="${d.id===dzActive?"active":""}"><td><span>${d.name}</span></td><td><span class="dz-dir dir-${d.dir}">${dirLabel[d.dir]}</span></td><td><span>${d.mCore}</span></td><td><span>${d.mDiff}</span></td><td><span>${d.mTreat}</span></td><td><span>${d.mTrap}</span></td></tr>`).join("");
-    $$("#dzMatrixBody tr").forEach(tr=>tr.addEventListener("click",()=>selectDz(tr.dataset.dz)));
+    $$("#dzMatrixBody tr").forEach(tr=>tr.addEventListener("click",()=>{selectDz(tr.dataset.dz);$("#dzDetail").scrollIntoView({behavior:"smooth",block:"nearest"})}));
   }
   function selectDz(id){
     const d=dz.find(x=>x.id===id);if(!d)return;dzActive=id;
@@ -1165,29 +1179,29 @@
 
   /* ===== 基底节直接 / 间接通路 ===== */
   const circuits={
-    normal:{kicker:"NORMAL · BALANCED OUTPUT",title:"正常：两条通路相互制衡",out:55,verdict:"输出适中：动作可启动、可终止",da:"",
+    normal:{kicker:"NORMAL · BALANCED OUTPUT",title:"正常：两条通路相互制衡",out:55,verdict:"丘脑驱动适中（GPi 抑制适度）：动作可启动、可终止",da:"",
       text:"多巴胺经 D1 受体增强直接通路（抑制 GPi），经 D2 受体抑制间接通路（减少对 STN 的去抑制）。净效应是降低 GPi 对丘脑的强直性抑制，让选定的运动程序得以放行。",
       chain:"DA 正常 → 直接 / 间接通路平衡 → GPi 强直抑制适中 → 丘脑去抑制适度 → 运动程序正常放行。",
       clinic:"这一格是参照系。下面四种状态都只改动其中一个环节，却产生方向相反的运动症状。",
       edges:{ctx_d1:.6,ctx_d2:.6,ctx_stn:.35,d1_gpi:.55,d2_gpe:.55,gpe_stn:.55,stn_gpi:.5,gpi_thal:.55,thal_ctx:.55,da_d1:.6,da_d2:.6},nodes:{}},
-    pd:{kicker:"PARKINSON · OUTPUT TOO HIGH",title:"帕金森病：DA 少了，输出核团反而更活跃",out:16,verdict:"输出过低 → 运动迟缓、强直（少动）",da:"depleted",
-      text:"SNc 神经元丢失使纹状体 DA 不足。D1 直接通路失去兴奋（抑制 GPi 减弱），D2 间接通路失去抑制（D2-MSN 更活跃 → GPe 被更强抑制 → STN 去抑制 → 兴奋 GPi）。两条改变同向叠加，GPi 输出过高，丘脑被过度抑制。",
-      chain:"DA↓ → 直接通路↓ + 间接通路↑ → STN 去抑制 → GPi 输出↑↑ → 丘脑驱动↓↓ → 运动迟缓、肌强直。",
-      clinic:"对应帕金森病、药源性帕金森综合征与恶性综合征的“少动”方向。注意：这是环路输出过高，不是“运动通路兴奋”。",
+    pd:{kicker:"PARKINSON · GPI OUTPUT TOO HIGH",title:"帕金森病：DA 少了，输出核团反而更活跃",out:16,verdict:"丘脑驱动过低（GPi 输出过高）→ 运动迟缓、强直（少动）",da:"depleted",
+      text:"SNc 神经元丢失使纹状体 DA 不足。D1 直接通路失去兴奋（抑制 GPi 减弱），D2 间接通路失去抑制（D2-MSN 更活跃 → GPe 被更强抑制 → STN 去抑制 → 兴奋 GPi）。两条改变同向叠加，GPi 抑制性输出过高，丘脑被过度抑制。",
+      chain:"DA↓ → 直接通路↓ + 间接通路↑ → STN 去抑制 → GPi 抑制性输出↑↑ → 丘脑驱动↓↓ → 运动迟缓、肌强直。",
+      clinic:"对应帕金森病、药源性帕金森综合征与恶性综合征的“少动”方向。注意：是 GPi 抑制性输出过高导致丘脑驱动过低，并非“运动皮质兴奋”。",
       edges:{ctx_d1:.6,ctx_d2:.6,ctx_stn:.5,d1_gpi:.18,d2_gpe:.92,gpe_stn:.18,stn_gpi:.92,gpi_thal:.96,thal_ctx:.16,da_d1:.14,da_d2:.14},nodes:{gpi:"hot",thal:"cold",stn:"hot",gpe:"cold",d1:"cold",d2:"hot"}},
-    d2block:{kicker:"D2 BLOCKADE · PHARMACOLOGIC PARKINSONISM",title:"D2 阻断：递质还在，受体被挡住",out:20,verdict:"输出过低 → 药源性帕金森综合征",da:"",
+    d2block:{kicker:"D2 BLOCKADE · PHARMACOLOGIC PARKINSONISM",title:"D2 阻断：递质还在，受体被挡住",out:20,verdict:"丘脑驱动过低（GPi 输出过高）→ 药源性帕金森综合征",da:"",
       text:"抗精神病药阻断突触后 D2，纹状体多巴胺本身并未减少，但 D2-MSN 失去多巴胺的抑制性调节，间接通路被去抑制。环路后果与帕金森病高度相似——这解释了为什么“DA 不少”也会少动。",
-      chain:"D2 被阻断 → D2-MSN 去抑制 → GPe 抑制↑ → STN 去抑制 → GPi 输出↑ → 丘脑驱动↓ → 少动、强直。",
+      chain:"D2 被阻断 → D2-MSN 去抑制 → GPe 抑制↑ → STN 去抑制 → GPi 抑制性输出↑ → 丘脑驱动↓ → 少动、强直。",
       clinic:"对应药源性帕金森综合征。与 PD 的鉴别不在环路图，而在病史、对称性与 DAT 显像。",
       edges:{ctx_d1:.6,ctx_d2:.6,ctx_stn:.45,d1_gpi:.5,d2_gpe:.9,gpe_stn:.2,stn_gpi:.86,gpi_thal:.9,thal_ctx:.2,da_d1:.6,da_d2:.12},nodes:{gpi:"hot",thal:"cold",stn:"hot",gpe:"cold",d2:"hot"}},
-    lid:{kicker:"PEAK-DOSE DYSKINESIA · PULSATILE",title:"剂峰异动：脉冲式刺激把直接通路推过头",out:90,verdict:"输出过高 → 舞蹈样异动（多动）",da:"pulsatile",
-      text:"神经元丢失后缓冲能力丧失，左旋多巴半衰期仅 60–90 分钟，造成非生理性脉冲式刺激。D1 直接通路被过度激活、间接通路被过度抑制，GPi 输出骤降，丘脑去抑制过度，不需要的运动程序被放行。",
-      chain:"缓冲丧失 + 脉冲刺激 → D1 过度激活 / 间接过度抑制 → GPi 输出↓↓ → 丘脑去抑制↑↑ → 剂峰舞蹈 / 肌张力障碍。",
+    lid:{kicker:"PEAK-DOSE DYSKINESIA · PULSATILE",title:"剂峰异动：脉冲式刺激把直接通路推过头",out:90,verdict:"丘脑驱动过高（GPi 输出过低）→ 舞蹈样异动（多动）",da:"pulsatile",
+      text:"神经元丢失后缓冲能力丧失，左旋多巴半衰期仅 60–90 分钟，造成非生理性脉冲式刺激。剂峰时 D1 直接通路被过度激活、D2 间接通路被过度抑制，GPi 抑制性输出骤降，丘脑去抑制过度，不需要的运动程序被放行。",
+      chain:"缓冲丧失 + 脉冲刺激 → D1 过度激活 / D2 间接通路过度抑制 → GPi 抑制性输出↓↓ → 丘脑驱动↑↑ → 剂峰舞蹈 / 肌张力障碍。",
       clinic:"对应左旋多巴诱导异动症。处理是削峰填谷（减单次剂量、加频次）+ 金刚烷胺，而不是加量。",
-      edges:{ctx_d1:.6,ctx_d2:.6,ctx_stn:.3,d1_gpi:.96,d2_gpe:.14,gpe_stn:.9,stn_gpi:.14,gpi_thal:.12,thal_ctx:.92,da_d1:.96,da_d2:.3},nodes:{gpi:"cold",thal:"hot",d1:"hot",d2:"cold",gpe:"hot",stn:"cold"}},
-    hd:{kicker:"HUNTINGTON · INDIRECT PATHWAY LOSS",title:"亨廷顿病：间接通路神经元先丢",out:85,verdict:"输出过低 → 舞蹈症（多动）",da:"",
-      text:"纹状体间接通路中型多棘神经元早期变性，对 GPe 的抑制减弱，STN 与 GPi 驱动下降，丘脑去抑制过度。与帕金森病正好相反：同样是基底节病变，输出方向却相反。",
-      chain:"间接通路 MSN 丢失 → GPe 抑制↓ → STN 驱动↓ → GPi 输出↓ → 丘脑去抑制↑ → 舞蹈症。",
+      edges:{ctx_d1:.6,ctx_d2:.6,ctx_stn:.3,d1_gpi:.96,d2_gpe:.14,gpe_stn:.9,stn_gpi:.14,gpi_thal:.12,thal_ctx:.92,da_d1:.96,da_d2:.88},nodes:{gpi:"cold",thal:"hot",d1:"hot",d2:"cold",gpe:"hot",stn:"cold"}},
+    hd:{kicker:"HUNTINGTON · INDIRECT PATHWAY LOSS",title:"亨廷顿病：间接通路神经元先丢",out:85,verdict:"丘脑驱动过高（GPi 输出过低）→ 舞蹈症（多动）",da:"",
+      text:"纹状体间接通路中型多棘神经元早期变性，对 GPe 的抑制减弱，STN 与 GPi 驱动下降，GPi 对丘脑的强直抑制不足，丘脑去抑制过度。与帕金森病正好相反：同样是基底节病变，输出方向却相反。",
+      chain:"间接通路 MSN 丢失 → GPe 抑制↓ → STN 驱动↓ → GPi 抑制性输出↓ → 丘脑驱动↑ → 舞蹈症。",
       clinic:"对应亨廷顿病早期舞蹈症；晚期强直少动则提示病变扩展到直接通路。VMAT2 抑制剂从突触前减少释放。",
       edges:{ctx_d1:.6,ctx_d2:.32,ctx_stn:.4,d1_gpi:.6,d2_gpe:.12,gpe_stn:.9,stn_gpi:.16,gpi_thal:.16,thal_ctx:.86,da_d1:.6,da_d2:.6},nodes:{gpi:"cold",thal:"hot",d2:"cold",gpe:"hot",stn:"cold"}}
   };
@@ -1196,7 +1210,7 @@
     $$("#circuitSvg .cg-edge").forEach(el=>{
       const k=el.dataset.edge,v=c.edges[k];if(v===undefined)return;
       el.style.strokeWidth=(1.6+v*5.4).toFixed(2);el.style.opacity=(0.22+v*0.78).toFixed(2);
-      if(el.classList.contains("da")){el.classList.toggle("pulsatile",c.da==="pulsatile"&&k==="da_d1");el.classList.toggle("depleted",c.da==="depleted")}
+      if(el.classList.contains("da")){el.classList.toggle("pulsatile",c.da==="pulsatile");el.classList.toggle("depleted",c.da==="depleted")}
     });
     $$("#circuitSvg .cg-node").forEach(el=>{const s=c.nodes[el.dataset.node];el.classList.toggle("hot",s==="hot");el.classList.toggle("cold",s==="cold")});
     $("#outputKnob").style.left=c.out+"%";$("#outputVerdict").textContent=c.verdict;
@@ -1210,12 +1224,15 @@
   /* ===== D2 占据率天平 ===== */
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
   const occKinds={
-    full:{eff:o=>clamp((o-45)/20),prl:o=>clamp((o-50)/23),eps:o=>Math.pow(clamp((o-70)/15),1.5),
-      note:'经典完全拮抗剂的疗效窗约 65–80%；EPS 风险在超过约 75–85% 时明显上升；催乳素升高阈值更低（约 &gt;72%，文献范围 50–73%）。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref12">[12]</a><a class="ref-inline" href="#ref51">[51]</a>'},
-    partial:{eff:o=>clamp((o-40)/18),prl:o=>clamp((o-90)/10)*0.2,eps:o=>Math.pow(clamp((o-88)/12),1.4)*0.5,
-      note:'阿立哌唑在 &gt;85% 占据时仍有效，因为它是部分激动剂而非完全拮抗剂；同一占据率下 EPS 与催乳素风险显著低于完全拮抗剂，催乳素甚至可下降。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref7">[7]</a>'},
-    fast:{eff:o=>clamp((o-25)/25),prl:o=>clamp((o-70)/25)*0.4,eps:o=>Math.pow(clamp((o-78)/18),1.5)*0.45,
-      note:'氯氮平 ≤60%、喹硫平占据率低且短暂即可有效；快速解离允许内源性多巴胺间歇竞争，被认为与较低 EPS 和催乳素风险相关。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref13">[13]</a><a class="ref-inline" href="#ref43">[43]</a>'}
+    full:{eff:o=>clamp((o-45)/20),prl:o=>clamp((o-55)/20),eps:o=>Math.pow(clamp((o-72)/14),1.5),
+      bands:[[50,"#3f6f8f","0–50 疗效多不足"],[15,"#5d8fa0","50–65 过渡 / 低透脑药 PRL↑"],[15,"#40dbc5","65–80 疗效窗（>72% PRL↑）"],[20,"#ff718b","80+ EPS 高风险"]],
+      note:'经典完全拮抗剂的疗效窗约 65–80%；EPS 风险在超过约 75–85% 时明显上升；催乳素升高阈值低于 EPS 阈值（约 &gt;72%，常落在疗效窗内；因垂体位于血脑屏障外，利培酮、氨磺必利等低透脑药在纹状体占据率 50–73% 时即可显著升高 PRL）。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref12">[12]</a><a class="ref-inline" href="#ref51">[51]</a>'},
+    partial:{eff:o=>clamp((o-68)/17),prl:o=>clamp((o-95)/5)*0.15,eps:o=>Math.pow(clamp((o-86)/14),1.5)*0.45,
+      bands:[[70,"#3f6f8f","0–70 占据常不足"],[10,"#5d8fa0","70–80 趋近有效"],[15,"#40dbc5","80–95 常用有效区（EPS/PRL 低）"],[5,"#d68b7a","95+ 极高"]],
+      note:'阿立哌唑为 D2 部分激动剂（保留一定内在活性），通常需更高占据率（&gt;80–85%）才能充分缓冲高多巴胺状态；同一高占据下 EPS 仍相对较少，催乳素不升高甚至可下降。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref7">[7]</a>'},
+    fast:{eff:o=>clamp((o-25)/30),prl:o=>clamp((o-65)/25)*0.35,eps:o=>Math.pow(clamp((o-75)/20),1.5)*0.45,
+      bands:[[25,"#3f6f8f","0–25 偏低"],[35,"#40dbc5","25–60 常见有效区（快速解离）"],[20,"#c9a44a","60–80 偏高占据"],[20,"#e08982","80+ 风险渐升"]],
+      note:'氯氮平 ≤60%、喹硫平占据率低且短暂即可有效；快速解离允许内源性多巴胺间歇竞争，被认为与较低 EPS 和催乳素风险相关（氯氮平疗效亦涉及多受体机制）。<a class="ref-inline" href="#ref11">[11]</a><a class="ref-inline" href="#ref13">[13]</a><a class="ref-inline" href="#ref43">[43]</a>'}
   };
   let occKind="full";
   const band=(v,ls)=>{for(let i=0;i<ls.length;i++)if(v<ls[i][0])return ls[i][1];return ls[ls.length-1][1]};
@@ -1223,6 +1240,7 @@
     const o=Number($("#occSlider").value),k=occKinds[occKind];
     const e=k.eff(o),p=k.prl(o),s=k.eps(o);
     $("#occValue").textContent=o;
+    $("#occBands").innerHTML=k.bands.map(b=>`<span style="flex:${b[0]};background:${b[1]}"><span>${b[2]}</span></span>`).join("");
     $("#occEff").style.width=(e*100).toFixed(0)+"%";$("#occPrl").style.width=(p*100).toFixed(0)+"%";$("#occEps").style.width=(s*100).toFixed(0)+"%";
     $("#occEffLabel").textContent=band(e,[[.25,"不足"],[.6,"部分"],[.9,"接近充分"],[1.01,"充分"]]);
     $("#occPrlLabel").textContent=band(p,[[.2,"低"],[.5,"可能升高"],[.8,"升高"],[1.01,"明显升高"]]);
@@ -1231,7 +1249,7 @@
     $("#occNote").innerHTML=k.note;
   }
   $("#occSlider").addEventListener("input",()=>{$$(".occ-drug").forEach(b=>b.classList.remove("active"));renderOcc()});
-  $$("[data-occdrugs]").forEach(b=>b.addEventListener("click",()=>{occKind=b.dataset.occdrugs;$$("[data-occdrugs]").forEach(x=>x.classList.toggle("active",x===b));renderOcc()}));
+  $$("[data-occdrugs]").forEach(b=>b.addEventListener("click",()=>{occKind=b.dataset.occdrugs;$$("[data-occdrugs]").forEach(x=>x.classList.toggle("active",x===b));$$(".occ-drug").forEach(x=>x.classList.remove("active"));renderOcc()}));
   $$(".occ-drug").forEach(b=>b.addEventListener("click",()=>{
     $("#occSlider").value=b.dataset.occ;occKind=b.dataset.kind;
     $$("[data-occdrugs]").forEach(x=>x.classList.toggle("active",x.dataset.occdrugs===occKind));
@@ -1249,7 +1267,7 @@
   };
   function renderTl(key){
     const d=tl[key];if(!d)return;
-    $$(".tl-btn").forEach(b=>b.classList.toggle("active",b.dataset.tl===key));
+    $$(".tl-btn").forEach(b=>{const on=b.dataset.tl===key;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on))});
     $("#tlTitle").textContent=d.title;$("#tlSigns").textContent=d.signs;
     $("#tlMech").innerHTML=d.mech+refLinks(d.refs);
     $("#tlMistake").textContent=d.mistake;$("#tlManage").textContent=d.manage;
@@ -1262,65 +1280,69 @@
     {tag:"CASE 01 · 精神科夜班",title:"加量之后，病人更坐不住了",
       scenario:"28 岁男性，首发精神分裂症，氟哌啶醇起始治疗<b>第 10 天</b>。近 3 天夜间反复下床来回走动、无法静坐，自述“心里发慌、腿必须动”。夜班医生记录为“精神病性激越加重”，拟将氟哌啶醇<b>加量</b>。",
       q:"此时最合理的判断与下一步是？",
-      opts:["精神病性激越加重，按计划加量氟哌啶醇","静坐不能：应减量或换药，可考虑普萘洛尔或苯二氮䓬","急性肌张力障碍，立即给抗胆碱能药","不宁腿综合征，加用普拉克索"],c:1,
+      opts:["精神病性激越加重，按原计划增加氟哌啶醇剂量并加强夜间观察","急性肌张力障碍表现，立即予苯海索或苯海拉明等抗胆碱能药物","静坐不能表现，应评估减量或换药，并可考虑普萘洛尔或苯二氮䓬","不宁腿综合征发作，加用小剂量普拉克索并复查血清铁蛋白水平"],c:2,
       good:"正确：这是静坐不能，加量会让它更糟。",bad:"再想一想：时间窗与主观感受都指向静坐不能。",
       logic:["时间窗：用药 1–2 周出现，正是静坐不能的典型窗口；急性肌张力障碍多在数小时至 1 周内。","症状性质：主观“必须动”的内在不安 + 客观踱步，而非思维内容驱动的激越。","关键陷阱：误判为激越而加量 → D2 阻断更强 → 静坐不能恶化，形成恶性循环。","处理：减量或换药；抗胆碱能药通常无效（可与急性肌张力障碍区分）；可考虑普萘洛尔或苯二氮䓬。"],
       lesson:"静坐不能与自杀风险相关，必须主动问“你是不是心里觉得非动不可”。把它当激越加量，是本页最危险的错误。",refs:[14,52]},
     {tag:"CASE 02 · 神经内科会诊",title:"帕金森病患者恶心，能用甲氧氯普胺吗",
       scenario:"76 岁女性，帕金森病 6 年，复方左旋多巴 + 普拉克索治疗中。因恶心呕吐请会诊，值班医生拟予<b>甲氧氯普胺</b>肌注。患者近 1 个月运动迟缓明显加重。",
       q:"最合适的处理是？",
-      opts:["甲氧氯普胺是标准止吐药，按常规剂量给予","避免甲氧氯普胺：它是中枢 D2 拮抗剂，可加重帕金森症状并诱发 EPS","改用氟哌啶醇小剂量止吐","暂停所有多巴胺能药物做“药物假日”，观察恶心是否缓解"],c:1,
+      opts:["避免甲氧氯普胺：其为中枢 D2 拮抗剂，可加重帕金森症状并诱发 EPS","甲氧氯普胺为常用止吐药，按常规剂量肌注即可并观察锥体外系反应","改用小剂量氟哌啶醇止吐，同时维持原有左旋多巴与普拉克索方案","暂停全部多巴胺能药物进行“药物假日”，观察恶心呕吐是否随之缓解"],c:0,
       good:"正确：止吐药也可能是 D2 阻断药。",bad:"再想一想：甲氧氯普胺的机制里含中枢 D2 拮抗。",
       logic:["甲氧氯普胺虽归类为止吐药，但机制含中枢 D2 拮抗，可致急性肌张力障碍、药源性帕金森综合征与迟发性运动障碍（含 TD 黑框警告，建议避免连续使用超过 12 周）。","帕金森病患者本已纹状体 DA 不足，再阻断突触后 D2 会叠加运动症状恶化。","氟哌啶醇同样是 D2 拮抗剂，方向一致，不可选。","“药物假日”骤停多巴胺能药物可诱发 NMS 样状态，普拉克索说明书明确警告不可骤停。","若必须止吐，应选择不透过血脑屏障的外周作用药物并评估 QT 与心脏风险；同时排查恶心是否为帕金森病非运动症状或药物不良反应。"],
       lesson:"“D2 阻断药”不等于“抗精神病药”。会诊看到不明原因 EPS 或运动恶化，先把止吐药、抗组胺药清单过一遍。",refs:[17,16,18]},
     {tag:"CASE 03 · 精神科 + 内分泌",title:"利培酮治疗中闭经溢乳，要不要加溴隐亭",
       scenario:"24 岁女性，精神分裂症，利培酮 4 mg/d 治疗 3 个月，阳性症状明显缓解。现<b>闭经 2 个月伴溢乳</b>，催乳素显著升高。患者担心停药复发，家属要求“加个药把激素压下去”。",
       q:"最合理的下一步是？",
-      opts:["加用溴隐亭降低催乳素，维持利培酮不变","先排除妊娠、甲减与泌乳素瘤，再考虑减量或换用对 PRL 影响小的药物（如阿立哌唑）","立即停用所有抗精神病药","加用卡麦角林，这是泌乳素瘤的一线方案"],c:1,
+      opts:["加用溴隐亭以直接激动垂体 D2 受体降低催乳素，维持利培酮原剂量","加用卡麦角林控制溢乳与闭经，按泌乳素瘤一线策略优先降低激素","立即停用所有抗精神病药，待月经恢复与催乳素正常后再评估复治","先排除妊娠、甲减与泌乳素瘤，再考虑减量或换用低 PRL 风险药物"],c:3,
       good:"正确：药源性高 PRL 的首要处理是减药 / 换药，不是加激动剂。",bad:"再想一想：药源性与泌乳素瘤的处理方向相反。",
-      logic:["机制：垂体 D2 被阻断 → PRL 脱抑制。阈值（约 >72%）低于抗精神病疗效窗，所以 PRL 升高常先于 EPS。","药源性高 PRL 首要考虑评估减药或换药，而不是加多巴胺激动剂——后者可能加重精神病性症状。","必须先排除妊娠、原发性甲减、泌乳素瘤、肾衰等其他病因，不能只凭机制归因。","阿立哌唑为 D2 部分激动剂，常可降低 PRL，是换药方向的机制依据。","配伍安全：氨磺必利说明书明确禁与卡麦角林、喹高利特合用；把泌乳素瘤的“DA 一线”逻辑套到药源性高 PRL 上是方向性错误。"],
+      logic:["机制：垂体 D2 被阻断 → PRL 脱抑制。阈值（约 >72%）低于 EPS 阈值、常落在疗效窗内（且垂体位于血脑屏障外，低透脑药可在更低纹状体占据率出现），所以 PRL 升高常先于 EPS。","药源性高 PRL 首要考虑评估减药或换药，而不是加多巴胺激动剂——后者可能加重精神病性症状。","必须先排除妊娠、原发性甲减、泌乳素瘤、肾衰等其他病因，不能只凭机制归因。","阿立哌唑为 D2 部分激动剂，常可降低 PRL，是换药方向的机制依据。","配伍安全：氨磺必利说明书明确禁与非帕金森病适应证的卡麦角林、喹高利特合用；把泌乳素瘤的“DA 一线”逻辑套到药源性高 PRL 上是方向性错误。"],
       lesson:"同一个“高催乳素”，两种相反方向：泌乳素瘤要踩刹车（DA 激动剂一线），药源性要松开被阻断的刹车（减药 / 换药）。",refs:[11,51,7,34,36]},
     {tag:"CASE 04 · 运动障碍门诊",title:"帕金森病患者出现视幻觉，先动哪个药",
       scenario:"72 岁男性，帕金森病 8 年，用药为<b>苯海索、金刚烷胺、司来吉兰、普拉克索、复方左旋多巴</b>。近 2 周出现视幻觉（看到屋里有陌生人），无发热、无意识波动，血常规与电解质正常。家属要求“加个抗精神病药”。",
       q:"最符合指南逻辑的处理顺序是？",
-      opts:["直接加奥氮平控制幻觉","先排除谵妄 / 感染等诱因，再按诱发概率依次减停抗胆碱能药 → 金刚烷胺 → MAO-B 抑制剂 → 多巴胺激动剂，最后才动复方左旋多巴；仍持续则考虑氯氮平或喹硫平","立即停用复方左旋多巴","加用利培酮，因为它对幻觉疗效确切"],c:1,
+      opts:["直接加用奥氮平控制视幻觉，同时维持全部现有抗帕金森病药物不变","先排诱因，按苯海索→金刚烷胺→司来吉兰→普拉克索减停，必要时选氯氮平或喹硫平","立即停用复方左旋多巴以快速降低多巴胺能负荷，保留苯海索与普拉克索","加用利培酮或阿立哌唑控制幻觉，因其对阳性症状确切且无需查血常规"],c:1,
       good:"正确：先排诱因、再按顺序减药，最后才考虑不加重运动的抗精神病药。",bad:"再想一想：在帕金森病里，选药要看谁不阻断黑质-纹状体 D2。",
-      logic:["第一步永远是排除谵妄、感染、代谢紊乱与药物诱因，而不是直接加抗精神病药。","减药顺序按诱发精神症状的概率：抗胆碱能药（苯海索）→ 金刚烷胺 → MAO-B 抑制剂 → 多巴胺激动剂 → 最后才是复方左旋多巴，因为后者对运动症状最关键。","仍需药物时：氯氮平疗效证据最充分，但 1%–2% 粒细胞缺乏风险要求定期监测血细胞计数；喹硫平证据较弱但管理简便，临床常先用。","奥氮平、利培酮、阿立哌唑等可加重运动症状，不建议用于帕金森病精神病。","匹莫范色林为选择性 5-HT2A 反向激动剂、不阻断多巴胺受体，不加重运动症状，但国内尚未上市，且有痴呆相关精神病死亡率黑框警告。"],
+      logic:["第一步永远是排除谵妄、感染、代谢紊乱与药物诱因，而不是直接加抗精神病药。","减药顺序按诱发精神症状的概率：抗胆碱能药（苯海索）→ 金刚烷胺 → MAO-B 抑制剂 → 多巴胺激动剂 → 最后才是复方左旋多巴，因为后者对运动症状最关键。","仍需药物时：氯氮平疗效证据最充分，但约 0.4%–1% 粒细胞缺乏风险（中性粒细胞减少约 2%–3%）要求定期监测血细胞计数；喹硫平证据较弱但管理简便，临床常先用。","奥氮平、利培酮、阿立哌唑等可加重运动症状，不建议用于帕金森病精神病。","匹莫范色林为选择性 5-HT2A 反向激动剂、不阻断多巴胺受体，不加重运动症状，但国内尚未上市，且有痴呆相关精神病死亡率黑框警告。"],
       lesson:"在帕金森病里，“抗精神病”和“保住运动功能”是一对矛盾。选药逻辑不是看疗效强度，而是看谁不阻断黑质-纹状体的 D2。",refs:[25,24,44,26,47]},
     {tag:"CASE 05 · 睡眠门诊",title:"不宁腿从傍晚提前到下午，还蔓延到上肢",
       scenario:"58 岁女性，不宁腿综合征，普拉克索治疗 2 年余，初始疗效良好。近 4 个月症状出现时间<b>从傍晚提前到下午</b>，强度增加，并开始<b>累及上肢</b>。患者要求加量。铁蛋白 <b>42 µg/L</b>。",
       q:"最合理的判断与处理是？",
-      opts:["剂量不足，增加普拉克索剂量","这是 augmentation（症状恶化），不应加量；应评估减停多巴胺激动剂、换用 α2δ 配体并纠正铁缺乏","改为左旋多巴，因为它起效更快","症状扩展说明诊断错误，应按周围神经病治疗"],c:1,
+      opts:["提示药物耐受或剂量不足，可增加普拉克索晚间剂量并提前服药时间","改用复方左旋多巴替代普拉克索，因其起效更快且更易覆盖下午时段","提示 augmentation，不应加量；应评估减停 DA、换用 α2δ 配体并补铁","症状累及上肢不符合不宁腿特征，应停用原方案并按周围神经病诊治"],c:2,
       good:"正确：时间提前 + 范围扩展是 augmentation 的签名，加量是反向操作。",bad:"再想一想：症状“加重”不一定等于“药量不足”。",
-      logic:["Augmentation 三个特征：症状出现时间提前、强度增加、范围向身体其他部位扩展。本例三条全中。","它是长期多巴胺能治疗的特征性并发症，加量会进一步恶化而非缓解。","2025 AASM 指南强推荐 α2δ 配体（加巴喷丁类）与静脉羧基麦芽糖铁；对左旋多巴、普拉克索、罗替高汀、罗匹尼罗为有条件不推荐常规使用，理由正是 augmentation 与冲动控制障碍。","铁蛋白 42 µg/L 低于 75 µg/L 阈值，需评估补铁——铁是 TH 辅因子，脑铁不足是核心病理生理环节。","争议提示：2021 中国指南仍将 DA 列为首选；2026 年有 viewpoint 反对一刀切降级，认为 DA 仍应保留一线。需结合可及性、共患病与长期风险个体化判断。"],
+      logic:["Augmentation 三个特征：症状出现时间提前、强度增加、范围向身体其他部位扩展。本例三条全中。","它是长期多巴胺能治疗的特征性并发症，加量会进一步恶化而非缓解。","2025 AASM 指南强推荐 α2δ 配体（加巴喷丁类）与静脉羧基麦芽糖铁；对左旋多巴、普拉克索、罗替高汀、罗匹尼罗为有条件不推荐常规使用，理由正是 augmentation 与冲动控制障碍。","铁蛋白 42 µg/L 低于口服补铁阈值（≤75 µg/L）与静脉铁阈值（≤100 µg/L），需评估补铁——铁是 TH 辅因子，脑铁不足是核心病理生理环节。","争议提示：2021 中国指南仍将 DA 列为首选；2026 年有 viewpoint 反对一刀切降级，认为 DA 仍应保留一线。需结合可及性、共患病与长期风险个体化判断。"],
       lesson:"“症状加重”不等于“药量不足”。在长期多巴胺能治疗里，时间提前 + 范围扩展是 augmentation 的签名。",refs:[21,22,23]},
     {tag:"CASE 06 · 儿科 / 神经遗传",title:"被当作脑瘫康复 3 年的女孩",
       scenario:"9 岁女孩，自幼行走不稳、足尖着地，诊断“脑瘫”并康复训练 3 年，效果有限。家长补充：症状<b>早上轻、下午和晚上明显加重</b>，休息后减轻。查体示下肢肌张力障碍样姿势，<b>无锥体束征，认知正常</b>。",
       q:"下一步最有价值的检查 / 试验是？",
-      opts:["继续加强康复训练，脑瘫诊断已明确","左旋多巴试验：晨轻暮重 + 肌张力障碍 + 无锥体束征，高度提示多巴反应性肌张力障碍","立即开始大剂量左旋多巴（按帕金森病剂量）","按重症肌无力给予新斯的明试验即可确诊"],c:1,
+      opts:["行小剂量左旋多巴试验：晨轻暮重伴下肢肌张力障碍高度提示 DRD","继续加强系统康复训练并评估肉毒毒素注射，脑瘫的临床诊断已明确","直接按帕金森病常规方案启动大剂量复方左旋多巴，以快速纠正步态","按重症肌无力优先行新斯的明试验，若阳性即可解释晨轻暮重波动"],c:0,
       good:"正确：这是一个可治的误诊，左旋多巴试验价值极高。",bad:"再想一想：晨轻暮重 + 肌张力障碍 + 认知正常，指向合成缺陷而非脑瘫。",
       logic:["晨轻暮重（日间波动）+ 儿童起病 + 下肢肌张力障碍 + 认知正常 + 无锥体束征，是多巴反应性肌张力障碍的经典组合，常被误诊为脑瘫。","机制：GCH1 突变 → GTP 环化水解酶 1 缺陷 → BH4（TH 辅因子）不足 → DA 合成下降，但多巴胺神经元本身保留。","正因为神经元保留、缓冲能力仍在，小剂量左旋多巴即可显著且持久显效，典型不出现异动症——与帕金森病的脉冲刺激逻辑完全不同。","共识建议：<40 岁单纯型肌张力障碍均应行左旋多巴试验，不要因为“像脑瘫”而放弃一个可治的诊断。","新斯的明试验用于重症肌无力（眼外肌 / 延髓肌受累、疲劳试验阳性），与本例表型不符；TH 缺乏症等其他 BH4 代谢缺陷表型更复杂，需专科鉴别。"],
       lesson:"同样是“多巴胺不足”，合成缺陷（DRD）与神经元丢失（PD）的治疗反应完全不同：前者小剂量长期有效，后者长期用药带来脉冲刺激与异动。",refs:[38,39]},
     {tag:"CASE 07 · 急诊 / ICU",title:"高热、强直、意识改变：NMS 还是 5-HT 综合征",
       scenario:"45 岁男性，精神分裂症，氟哌啶醇<b>加量后第 5 天</b>出现高热 39.8℃、全身<b>“铅管样”强直</b>、大汗、血压波动、嗜睡。CK 显著升高。家属诉患者同时因抑郁自行加用了舍曲林。查体：<b>腱反射减弱，无阵挛，无腹泻</b>。",
       q:"最支持的判断与首要处理是？",
-      opts:["5-羟色胺综合征，给赛庚啶","恶性综合征：立即停氟哌啶醇 + 重症支持（补液、降温、纠正电解质），可考虑溴隐亭 / 金刚烷胺、苯二氮䓬","恶性高热，立即给丹曲林作为唯一治疗","感染性发热，先经验性抗生素观察"],c:1,
+      opts:["考虑 5-羟色胺综合征，立即停用舍曲林并给予赛庚啶与苯二氮䓬","考虑恶性高热，将丹曲林作为首选及唯一核心治疗并维持原精神科用药","优先按中枢感染性发热经验性抗感染观察，暂不调整氟哌啶醇方案","考虑恶性综合征：立即停氟哌啶醇 + 重症支持，可酌情用溴隐亭等"],c:3,
       good:"正确：反射减弱 + 铅管样强直 + 数天起病，指向 NMS。",bad:"再想一想：分水岭在反射与起病速度，不在“合用了舍曲林”。",
       logic:["反射减弱 + 铅管样强直 + 数天逐渐起病 + CK 显著升高，指向 NMS；SS 的特征是反射亢进、阵挛 / 眼阵挛、24 小时内起病、胃肠道症状（腹泻）常见。","诱因时间关系：氟哌啶醇加量后第 5 天，符合 NMS 多在用药 1–2 周内、加量过快时出现的规律。","首要处理是立即停致病药 + 重症支持；溴隐亭 / 金刚烷胺、苯二氮䓬为可选药物；难治者考虑 ECT。","丹曲林证据存在争议：WFSBP 引用的病例分析提示单药死亡率更高、联用延长恢复，仅在极高热 / 强直 / 高代谢时讨论，不能作为唯一或首选治疗。","虽然合用舍曲林，但体征不支持 SS；仍须排查感染、恶性高热（吸入麻醉 / 去极化肌松药暴露、RYR1）与抗胆碱能中毒。"],
       lesson:"NMS 与 SS 的分水岭：反射减弱 + 铅管样强直 + 数天 = NMS；反射亢进 + 阵挛 + 24 小时 = SS。恢复后再用药需至少间隔 2 周并换低风险药。",refs:[16,19,20]},
     {tag:"CASE 08 · 运动障碍门诊",title:"服药后 1 小时出现舞蹈样动作，是药不够吗",
       scenario:"63 岁男性，帕金森病 9 年，复方左旋多巴每日总量 <b>600 mg</b>，分 4 次。近半年<b>每次服药后约 1 小时</b>出现躯干与肢体舞蹈样不自主运动，持续 1–2 小时后随药效消退而消失；服药前反而僵硬加重。患者认为“药不够”，要求加量。",
       q:"最合理的判断与处理方向是？",
-      opts:["药量不足，增加每次左旋多巴剂量","剂峰异动症：应减少每次剂量、小量多次，可加金刚烷胺；盲目加量会加重异动","迟发性运动障碍，立即加抗胆碱能药","帕金森病震颤加重，加用普拉克索"],c:1,
+      opts:["提示药量不足与剂末现象，应增加每次复方左旋多巴剂量以延长开期","提示剂峰异动：应减少单次剂量、小量多次，可加金刚烷胺而非加量","提示迟发性运动障碍，应立即加用苯海索等抗胆碱能药物以抑制多动","提示帕金森病静止性震颤加重，可加用普拉克索以强化峰期多巴胺刺激"],c:1,
       good:"正确：与服药时间锁定的异动是剂峰异动，处理是削峰填谷。",bad:"再想一想：异动出现在血药浓度峰值，不是“关”期表现。",
       logic:["时间锁定是关键：异动出现在服药后约 1 小时（血药浓度峰值），随药效消退消失，是典型剂峰异动；“关”期僵硬加重是另一回事。","机制：神经元丢失 ≥50%、纹状体 DA 降低 ≥80% → 缓冲能力丧失；左旋多巴半衰期仅 60–90 分钟 → 脉冲式刺激 → D1 直接通路过度激活、间接通路过度抑制 → 丘脑去抑制 → 异动。","处理方向是削峰填谷：减少每次剂量、增加给药频次；加金刚烷胺（NMDA 拮抗，已获批治异动）；必要时氯氮平（监测血常规）；考虑持续性多巴胺能刺激策略或 GPi/STN-DBS。","日剂量 ≥400 mg 或 >4 mg/kg 与异动风险显著相关，本例 600 mg/d 已在高风险区。","不是迟发性运动障碍：TD 与服药时间无锁定关系，且抗胆碱能药会加重 TD；也不是单纯震颤加重。"],
       lesson:"同一患者可同时存在“关”期少动与“开”期异动。把剂峰异动误判为药量不足而加量，是最常见的反向操作。",refs:[27,28,29,46]}
   ];
   let caseIndex=0;const caseDone=Array(cases.length).fill(null);
   function renderCaseList(){
-    $("#caseList").innerHTML=cases.map((c,i)=>`<button class="case-item${i===caseIndex?" active":""}${caseDone[i]!==null?" done":""}" data-case="${i}" type="button" role="tab"><span class="case-num">${caseDone[i]===c.c?"✓":String(i+1).padStart(2,"0")}</span><span><b>${c.title}</b><small>${c.tag.split("· ")[1]||""}</small></span></button>`).join("");
+    $("#caseList").innerHTML=cases.map((c,i)=>{
+      const ans=caseDone[i],state=ans===null?"":(ans===c.c?" done-ok":" done-bad"),badge=ans===null?String(i+1).padStart(2,"0"):(ans===c.c?"✓":"✕");
+      return `<button class="case-item${i===caseIndex?" active":""}${state}" data-case="${i}" type="button" role="tab" aria-selected="${i===caseIndex}"><span class="case-num">${badge}</span><span><b>${c.title}</b><small>${c.tag.split("· ")[1]||""}</small></span></button>`;
+    }).join("");
     $$(".case-item").forEach(b=>b.addEventListener("click",()=>{caseIndex=Number(b.dataset.case);renderCase()}));
-    $("#caseProgress").textContent=`已完成 ${caseDone.filter(x=>x!==null).length} / ${cases.length}`;
+    const done=caseDone.filter(x=>x!==null).length,right=caseDone.reduce((n,x,i)=>n+(x===cases[i].c?1:0),0);
+    $("#caseProgress").textContent=`已完成 ${done} / ${cases.length}（答对 ${right} 例）`;
   }
   function renderCase(){
     const c=cases[caseIndex],chosen=caseDone[caseIndex];
@@ -1339,6 +1361,7 @@
   }
   $("#casePrev").addEventListener("click",()=>{if(caseIndex>0){caseIndex--;renderCase()}});
   $("#caseNext").addEventListener("click",()=>{if(caseIndex<cases.length-1){caseIndex++;renderCase()}});
+  $("#resetCases").addEventListener("click",()=>{caseDone.fill(null);caseIndex=0;renderCase()});
   renderCase();
 
   /* ===== 翻牌 ===== */
@@ -1349,15 +1372,15 @@
     {topic:"神经内分泌",q:"患者使用 D2 受体阻断药后出现泌乳、月经紊乱。最直接相关的机制是？",a:["黑质-纹状体 DA 合成增加","结节-漏斗 D2 阻断，催乳素抑制被解除","中脑-皮质 D1 激动","伏隔核 DAT 再摄取增强"],c:1,why:"多巴胺经结节-漏斗通路与垂体门脉抑制催乳素。D2 阻断相当于“松开刹车”，可致高催乳素血症。"},
     {topic:"解剖与疾病",q:"帕金森病运动症状最核心对应哪一条多巴胺通路？",a:["中脑-皮质","结节-漏斗","黑质-纹状体","中脑-边缘"],c:2,why:"黑质致密区（A9）到背侧纹状体的多巴胺能神经元变性，造成纹状体 DA 不足，是运动症状的重要基础。"},
     {topic:"受体信号",q:"关于 D1 样与 D2 样受体，哪项正确？",a:["D1 样主要为 D1、D5，常经 Gs/olf 增强 AC-cAMP","D2 样只有 D2，属于离子通道","D1 永远兴奋整个神经元，D2 永远抑制整个神经元","D3、D4 属于 D1 样"],c:0,why:"D1、D5 为 D1 样；D2、D3、D4 为 D2 样。两者都是 GPCR，第二信使变化不能直接等同于所有细胞整体兴奋或抑制。"},
-    {topic:"成瘾机制",q:"可卡因增强伏隔核多巴胺信号的直接机制主要是？",a:["激动 D1 受体","抑制 TH","阻断 DAT 再摄取","抑制 MAO-B"],c:2,why:"可卡因阻断 DAT，多巴胺再摄取减少、在突触间隙停留时间延长。苯丙胺还可促进释放并影响囊泡转运。"},
+    {topic:"成瘾机制",q:"可卡因增强伏隔核多巴胺信号的直接机制主要是？",a:["激动 D1 受体","抑制 TH","抑制 MAO-B","阻断 DAT 再摄取"],c:3,why:"可卡因阻断 DAT，多巴胺再摄取减少、在突触间隙停留时间延长。苯丙胺还可促进释放并影响囊泡转运。"},
     {topic:"现代证据",q:"关于精神分裂症多巴胺机制，下列哪项最符合近年证据？",a:["所有脑区 DA 均升高","纹状体 DA 合成或释放能力升高与精神病性症状关系最明确","阴性症状已证实完全由前额叶低 DA 导致","D2 阻断可治愈全部认知症状"],c:1,why:"最清楚的是纹状体突触前高多巴胺与精神病性症状的联系。皮质低 DA 与阴性/认知症状是模型，证据较不一致。"},
     {topic:"VMAT2 药理",q:"缬苯那嗪改善迟发性运动障碍的机制最接近哪项？",a:["增强 DAT 再摄取","持续激动 D2 受体","抑制 VMAT2，减少装泡及突触前 DA 储存与释放","补充左旋多巴"],c:2,why:"VMAT2 被抑制后，单胺难以进入囊泡，胞质 DA 更易降解，突触前储存与释放下降。"},
-    {topic:"占据率阈值",q:"关于经典完全拮抗剂的纹状体 D2 占据率，哪项最符合研究结果？",a:["占据率越高疗效越好，无上限","疗效窗约 65–80%，EPS 风险在超过约 75–85% 时明显上升","催乳素升高阈值高于 EPS 阈值","阿立哌唑与氟哌啶醇适用完全相同的阈值曲线"],c:1,why:"疗效窗约 65–80%；EPS 风险在约 75–85% 以上陡增；催乳素阈值更低（约 >72%）。阿立哌唑为部分激动剂，>85% 占据仍有效，氯氮平 ≤60% 即可，不能用同一条曲线判断。"},
-    {topic:"突触前 vs 突触后",q:"氨磺必利低剂量用于阴性症状的机制是？",a:["阻断突触后 D2，减少多巴胺信号","优先阻断突触前 D2/D3 自身受体，解除负反馈、增加多巴胺释放","抑制 VMAT2","激动 D1 受体"],c:1,why:"低剂量优先作用于突触前自身受体，解除对放电与释放的负反馈，反而增加多巴胺释放；高剂量才转为阻断突触后受体改善阳性症状。这是“同一分子、两种方向”的经典例证。"},
-    {topic:"合成缺陷 vs 神经元丢失",q:"多巴反应性肌张力障碍（DRD）小剂量左旋多巴即可长期显效、典型不出现异动，最关键的原因是？",a:["多巴胺神经元本身保留，缓冲与储存能力仍在","受体超敏","DAT 表达上调","病变只累及结节-漏斗通路"],c:0,why:"DRD 是 GCH1→BH4 不足→TH 活性下降的合成缺陷，神经元未丢失；帕金森病是神经元丢失、缓冲丧失，左旋多巴半衰期短造成脉冲式刺激，才易出现异动。"},
-    {topic:"指南更新与争议",q:"不宁腿患者长期用普拉克索后，症状出现时间提前、强度增加并扩展至上肢。最合理的判断是？",a:["剂量不足，应加量","augmentation（症状恶化），不应加量，应评估减停 DA 并换药","诊断错误，应按周围神经病治疗","出现冲动控制障碍"],c:1,why:"这是 augmentation 的三大特征。2025 AASM 指南强推荐 α2δ 配体与静脉铁，对 DA 激动剂为有条件不推荐常规使用；2021 中国指南仍列 DA 首选，存在明确争议。"},
-    {topic:"急症鉴别",q:"抗精神病药加量后数天出现高热、铅管样强直、CK 显著升高，查体腱反射减弱、无阵挛。最支持？",a:["5-羟色胺综合征","恶性综合征","恶性高热","抗胆碱能中毒"],c:1,why:"反射减弱 + 铅管样强直 + 数天起病 + CK 升高指向 NMS。SS 的特征是反射亢进、阵挛 / 眼阵挛、24 小时内起病与胃肠道症状；恶性高热需吸入麻醉 / 去极化肌松药暴露。"},
-    {topic:"用药安全",q:"帕金森病患者恶心呕吐，为什么应避免甲氧氯普胺？",a:["它抑制 VMAT2","它是中枢 D2 拮抗剂，可加重帕金森症状并诱发 EPS 与迟发性运动障碍","它阻断 DAT","它激动 D3 受体"],c:1,why:"甲氧氯普胺含中枢 D2 拮抗机制，美国说明书含 TD 黑框警告并建议避免连续使用超过 12 周；帕金森病患者应避免。同理，不可骤停多巴胺能药物做“药物假日”，可诱发 NMS 样状态。"}
+    {topic:"占据率阈值",q:"关于经典完全拮抗剂的纹状体 D2 占据率，哪项最符合研究结果？",a:["占据率越高疗效越好，无风险上限","催乳素升高阈值通常高于 EPS 阈值","阿立哌唑与氟哌啶醇适用完全相同的阈值曲线","疗效窗约 65–80%，EPS 风险在超过约 75–85% 时明显上升"],c:3,why:"疗效窗约 65–80%；EPS 风险在约 75–85% 以上陡增；催乳素阈值低于 EPS 阈值（约 >72%，常落在疗效窗内，低透脑药可在 50–73% 升高）。阿立哌唑为部分激动剂，常需 >80–85% 才有效，氯氮平 ≤60% 即可，不能用同一条曲线判断。"},
+    {topic:"突触前 vs 突触后",q:"氨磺必利低剂量用于阴性症状的机制是？",a:["优先阻断突触前 D2/D3 自身受体，解除负反馈、增加多巴胺释放","阻断突触后 D2 受体，全面降低纹状体多巴胺信号","抑制 VMAT2，减少突触囊泡内多巴胺储存与释放","直接激动前额叶 D1 受体并抑制 COMT 代谢"],c:0,why:"低剂量优先作用于突触前自身受体，解除对放电与释放的负反馈，反而增加多巴胺释放；高剂量才转为阻断突触后受体改善阳性症状。这是“同一分子、两种方向”的经典例证。"},
+    {topic:"合成缺陷 vs 神经元丢失",q:"多巴反应性肌张力障碍（DRD）小剂量左旋多巴即可长期显效、典型不出现异动，最关键的原因是？",a:["突触后 D2 受体高度超敏，小剂量即可饱和","纹状体 DAT 表达显著上调，清除速度加快","多巴胺神经元本身保留，缓冲与储存能力仍在","病变只累及结节-漏斗通路，不累及纹状体"],c:2,why:"DRD 是 GCH1→BH4 不足→TH 活性下降的合成缺陷，神经元未丢失；帕金森病是神经元丢失、缓冲丧失，左旋多巴半衰期短造成脉冲式刺激，才易出现异动。"},
+    {topic:"指南更新与争议",q:"不宁腿患者长期用普拉克索后，症状出现时间提前、强度增加并扩展至上肢。最合理的判断是？",a:["剂量不足或耐受，应增加普拉克索晚间剂量","原诊断有误，应停药并按周围神经病治疗","出现冲动控制障碍，应改换左旋多巴常规维持","augmentation（症状恶化），不应加量，应评估减停 DA 并换药"],c:3,why:"这是 augmentation 的三大特征。2025 AASM 指南强推荐 α2δ 配体与静脉铁，对 DA 激动剂为有条件不推荐常规使用；2021 中国指南仍列 DA 首选，存在明确争议。"},
+    {topic:"急症鉴别",q:"抗精神病药加量后数天出现高热、铅管样强直、CK 显著升高，查体腱反射减弱、无阵挛。最支持？",a:["恶性综合征（NMS）","5-羟色胺综合征（SS）","恶性高热","抗胆碱能中毒"],c:0,why:"反射减弱 + 铅管样强直 + 数天起病 + CK 升高指向 NMS。SS 的特征是反射亢进、阵挛 / 眼阵挛、24 小时内起病与胃肠道症状；恶性高热需吸入麻醉 / 去极化肌松药暴露。"},
+    {topic:"用药安全",q:"帕金森病患者恶心呕吐，为什么应避免甲氧氯普胺？",a:["它抑制 VMAT2，耗竭突触囊泡内单胺","它是中枢 D2 拮抗剂，可加重帕金森症状并诱发 EPS 与迟发性运动障碍","它阻断 DAT，诱发急性精神病性症状","它选择性激动 D3 受体，诱发冲动控制障碍"],c:1,why:"甲氧氯普胺含中枢 D2 拮抗机制，美国说明书含 TD 黑框警告并建议避免连续使用超过 12 周；帕金森病患者应避免。同理，不可骤停多巴胺能药物做“药物假日”，可诱发 NMS 样状态。"}
   ];
   let qIndex=0,answered=Array(quiz.length).fill(null);
   function score(){return answered.reduce((n,a,i)=>n+(a===quiz[i].c?1:0),0)}
